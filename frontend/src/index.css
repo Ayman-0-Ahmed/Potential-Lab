@@ -3,6 +3,7 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/noto-sans";
 @import "@fontsource-variable/playfair-display";
+@import "@fontsource-variable/noto-sans-bengali";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -120,6 +121,7 @@
 }
 
 @theme inline {
+  --font-bn: "Noto Sans Bengali Variable", "Lexend Variable", ui-sans-serif, system-ui, sans-serif;
   --font-lab: "Lexend Variable", ui-sans-serif, system-ui, sans-serif;
   --color-lab-sky: var(--lab-sky);
   --color-lab-tint: var(--lab-tint);

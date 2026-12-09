@@ -7,15 +7,20 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "copy:ort": "node scripts/copy-ort.mjs",
+    "predev": "npm run copy:ort",
+    "prebuild": "npm run copy:ort"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "@fontsource-variable/lexend": "^5.3.1",
     "@fontsource-variable/noto-sans": "^5.3.1",
+    "@fontsource-variable/noto-sans-bengali": "^5.3.1",
     "@fontsource-variable/playfair-display": "^5.3.1",
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@huggingface/transformers": "^4.3.2",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-query": "^5.108.7",
     "class-variance-authority": "^0.7.1",

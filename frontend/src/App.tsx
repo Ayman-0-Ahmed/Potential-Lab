@@ -2,13 +2,13 @@ import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { PublicOnly, RequireAuth } from "@/routes/guards";
 import AppLayout from "@/layouts/AppLayout";
-import Onboarding from "@/pages/Onboarding";
 import LoginPage from "@/pages/LoginPage";
 import SignupPage from "@/pages/SignupPage";
 import AdminPage from "@/pages/AdminPage";
 import Dashboard from "@/pages/Dashboard";
 import VisualTest from "@/pages/VisualTest";
 import ModulePage from "@/pages/ModulePage";
+import SpeechPage from "@/pages/SpeechPage";
 
 const queryClient = new QueryClient();
 
@@ -33,7 +33,7 @@ const router = createBrowserRouter([
           { path: "chat", element: <ModulePage title="Conversation" /> },
           { path: "vision", element: <ModulePage title="Vision" /> },
           { path: "ocr", element: <ModulePage title="OCR" /> },
-          { path: "speech", element: <ModulePage title="Speech" /> },
+          { path: "speech", element: <SpeechPage /> },
           { path: "documents", element: <ModulePage title="Documents" /> },
           { path: "settings", element: <ModulePage title="Settings" /> },
         ],
