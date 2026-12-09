@@ -7,104 +7,51 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  /* Potential Lab theme. 60% sky (surfaces) / 30% blue (structure, text) / 10% sun (calls to action) */
+  --lab-sky: #EEF4FF;
+  --lab-tint: #D6E4FF;
+  --lab-mid: #6C97F5;
+  --lab-blue: #2457D6;
+  --lab-deep: #0F2A66;
+  --lab-muted: #4A5F8F;
+  --lab-sun: #FFC233;
+
   --radius: 0.75rem;
-  --background: #F2F4F8;
-  --foreground: #1B2236;
+  --background: var(--lab-sky);
+  --foreground: var(--lab-deep);
   --card: #FFFFFF;
-  --card-foreground: #1B2236;
+  --card-foreground: var(--lab-deep);
   --popover: #FFFFFF;
-  --popover-foreground: #1B2236;
-  --primary: #1B2236;
+  --popover-foreground: var(--lab-deep);
+  --primary: var(--lab-blue);
   --primary-foreground: #FFFFFF;
-  --secondary: #E7EBF3;
-  --secondary-foreground: #1B2236;
-  --muted: #E7EBF3;
-  --muted-foreground: #5A6378;
-  --accent: #E7EBF3;
-  --accent-foreground: #1B2236;
+  --secondary: #DCE8FF;
+  --secondary-foreground: var(--lab-deep);
+  --muted: #E3ECFF;
+  --muted-foreground: var(--lab-muted);
+  --accent: #DCE8FF;
+  --accent-foreground: var(--lab-deep);
   --destructive: #B42318;
-  --border: #DDE2EC;
-  --input: #C9D0DD;
-  --ring: #4150E0;
+  --border: #C9D8F4;
+  --input: #B3C6EC;
+  --ring: var(--lab-blue);
 
-  --watch: #4150E0;
-  --watch-ink: #2F3BB0;
-  --listen: #D6408E;
-  --listen-ink: #A82A6C;
-  --read: #D49A1F;
-  --read-ink: #8A5A00;
-  --do: #12A594;
-  --do-ink: #0B6E63;
+  /* Lesson-format hues (Watch / Listen / Read / Do), used only inside lesson components */
+  --watch: #4150E0;  --watch-ink: #2F3BB0;
+  --listen: #D6408E; --listen-ink: #A82A6C;
+  --read: #D49A1F;   --read-ink: #8A5A00;
+  --do: #12A594;     --do-ink: #0B6E63;
 
-  --border: oklch(0.922 0.005 34.3);
-  --accent: oklch(0.96 0.002 17.2);
+  --chart-1: #6C97F5; --chart-2: #2457D6; --chart-3: #0F2A66; --chart-4: #FFC233; --chart-5: #4A5F8F;
 
-  --background: oklch(1 0 0);
-
-  --foreground: oklch(0.147 0.004 49.3);
-
-  --card: oklch(1 0 0);
-
-  --card-foreground: oklch(0.147 0.004 49.3);
-
-  --popover: oklch(1 0 0);
-
-  --popover-foreground: oklch(0.147 0.004 49.3);
-
-  --primary: oklch(0.214 0.009 43.1);
-
-  --primary-foreground: oklch(0.986 0.002 67.8);
-
-  --secondary: oklch(0.96 0.002 17.2);
-
-  --secondary-foreground: oklch(0.214 0.009 43.1);
-
-  --muted: oklch(0.96 0.002 17.2);
-
-  --muted-foreground: oklch(0.547 0.021 43.1);
-
-  --accent-foreground: oklch(0.214 0.009 43.1);
-
-  --destructive: oklch(0.577 0.245 27.325);
-
-  --input: oklch(0.922 0.005 34.3);
-
-  --ring: oklch(0.714 0.014 41.2);
-
-  --chart-1: oklch(0.868 0.007 39.5);
-
-  --chart-2: oklch(0.547 0.021 43.1);
-
-  --chart-3: oklch(0.438 0.017 39.3);
-
-  --chart-4: oklch(0.367 0.016 35.7);
-
-  --chart-5: oklch(0.268 0.011 36.5);
-
-  --radius: 0.625rem;
-
-  --sidebar: oklch(0.986 0.002 67.8);
-
-  --sidebar-foreground: oklch(0.147 0.004 49.3);
-
-  --sidebar-primary: oklch(0.214 0.009 43.1);
-
-  --sidebar-primary-foreground: oklch(0.986 0.002 67.8);
-
-  --sidebar-accent: oklch(0.96 0.002 17.2);
-
-  --sidebar-accent-foreground: oklch(0.214 0.009 43.1);
-
-  --sidebar-border: oklch(0.922 0.005 34.3);
-
-  --sidebar-ring: oklch(0.714 0.014 41.2)
-}
-
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: var(--lab-deep);
+  --sidebar-primary: var(--lab-blue);
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #DCE8FF;
+  --sidebar-accent-foreground: var(--lab-deep);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--lab-blue);
 }
 
 @theme inline {
@@ -162,9 +109,25 @@ code {
 
 
 @layer base {
-  body { font-family: var(--font-sans); }
+  * { @apply border-border outline-ring/50; }
+  body { @apply bg-background text-foreground; font-family: var(--font-sans); }
   h1, h2, h3 { font-family: var(--font-display); }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+@theme inline {
+  --font-lab: "Lexend Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-lab-sky: var(--lab-sky);
+  --color-lab-tint: var(--lab-tint);
+  --color-lab-mid: var(--lab-mid);
+  --color-lab-blue: var(--lab-blue);
+  --color-lab-deep: var(--lab-deep);
+  --color-lab-muted: var(--lab-muted);
+  --color-lab-sun: var(--lab-sun);
 }
 
 /* Login artwork: strands draw in once */

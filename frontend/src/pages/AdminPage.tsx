@@ -25,7 +25,7 @@ export default function AdminPage() {
   }
 
   function exportJson() {
-    const data = (users ?? []).map(({ salt, passwordHash, ...rest }) => rest); // credentials excluded
+    const data = (users ?? []).map((u) => ({ id: u.id, name: u.name, email: u.email, provider: u.provider, createdAt: u.createdAt })); // credentials excluded
     const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
     Object.assign(document.createElement("a"), { href: url, download: "accounts.json" }).click();
     URL.revokeObjectURL(url);

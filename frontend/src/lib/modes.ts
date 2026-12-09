@@ -1,6 +1,6 @@
 import { BookOpen, Eye, Hand, Headphones, type LucideIcon } from "lucide-react";
 
-export const APP_NAME = "Fourfold"; // placeholder name: change here only
+export const APP_NAME = "Potential Lab";
 
 export type ModeId = "watch" | "listen" | "read" | "do";
 
