@@ -1,0 +1,705 @@
+diff --git a/frontend/index.html b/frontend/index.html
+index 0fca6f0..dd91673 100644
+--- a/frontend/index.html
++++ b/frontend/index.html
+@@ -4,7 +4,9 @@
+     <meta charset="UTF-8" />
+     <link rel="icon" type="image/svg+xml" href="/favicon.png" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+-    <title>frontend</title>
++    <title>Potential Lab</title>
++    <meta name="description" content="Learn any skill as a diagram, a narration, a short read and something to try." />
++    <meta name="theme-color" content="#2457D6" />
+   </head>
+   <body>
+     <div id="root"></div>
+diff --git a/frontend/public/favicon.png b/frontend/public/favicon.png
+index 6893eb1..c7f0d7d 100644
+--- a/frontend/public/favicon.png
++++ b/frontend/public/favicon.png
+@@ -1 +1 @@
+-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="46" fill="none" viewBox="0 0 48 46"><path fill="#863bff" d="M25.946 44.938c-.664.845-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.287c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.497 0-3.578-1.842-3.578H1.237c-.92 0-1.456-1.04-.92-1.788L10.013.474c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.579 1.842 3.579h11.377c.943 0 1.473 1.088.89 1.83L25.947 44.94z" style="fill:#863bff;fill:color(display-p3 .5252 .23 1);fill-opacity:1"/><mask id="a" width="48" height="46" x="0" y="0" maskUnits="userSpaceOnUse" style="mask-type:alpha"><path fill="#000" d="M25.842 44.938c-.664.844-2.021.375-2.021-.698V33.937a2.26 2.26 0 0 0-2.262-2.262H10.183c-.92 0-1.456-1.04-.92-1.788l7.48-10.471c1.07-1.498 0-3.579-1.842-3.579H1.133c-.92 0-1.456-1.04-.92-1.787L9.91.473c.214-.297.556-.474.92-.474h28.894c.92 0 1.456 1.04.92 1.788l-7.48 10.471c-1.07 1.498 0 3.578 1.842 3.578h11.377c.943 0 1.473 1.088.89 1.832L25.843 44.94z" style="fill:#000;fill-opacity:1"/></mask><g mask="url(#a)"><g filter="url(#b)"><ellipse cx="5.508" cy="14.704" fill="#ede6ff" rx="5.508" ry="14.704" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -4.47 31.516)"/></g><g filter="url(#c)"><ellipse cx="10.399" cy="29.851" fill="#ede6ff" rx="10.399" ry="29.851" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -39.328 7.883)"/></g><g filter="url(#d)"><ellipse cx="5.508" cy="30.487" fill="#7e14ff" rx="5.508" ry="30.487" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -25.913 -14.639)scale(1 -1)"/></g><g filter="url(#e)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.814 -32.644 -3.334)scale(1 -1)"/></g><g filter="url(#f)"><ellipse cx="5.508" cy="30.599" fill="#7e14ff" rx="5.508" ry="30.599" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="matrix(.00324 1 1 -.00324 -34.34 30.47)"/></g><g filter="url(#g)"><ellipse cx="14.072" cy="22.078" fill="#ede6ff" rx="14.072" ry="22.078" style="fill:#ede6ff;fill:color(display-p3 .9275 .9033 1);fill-opacity:1" transform="rotate(93.35 24.506 48.493)scale(-1 1)"/></g><g filter="url(#h)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#i)"><ellipse cx="3.47" cy="21.501" fill="#7e14ff" rx="3.47" ry="21.501" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(89.009 28.708 47.59)scale(-1 1)"/></g><g filter="url(#j)"><ellipse cx=".387" cy="8.972" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(39.51 .387 8.972)"/></g><g filter="url(#k)"><ellipse cx="47.523" cy="-6.092" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 47.523 -6.092)"/></g><g filter="url(#l)"><ellipse cx="41.412" cy="6.333" fill="#47bfff" rx="5.971" ry="9.665" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 41.412 6.333)"/></g><g filter="url(#m)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#n)"><ellipse cx="-1.879" cy="38.332" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 -1.88 38.332)"/></g><g filter="url(#o)"><ellipse cx="35.651" cy="29.907" fill="#7e14ff" rx="4.407" ry="29.108" style="fill:#7e14ff;fill:color(display-p3 .4922 .0767 1);fill-opacity:1" transform="rotate(37.892 35.651 29.907)"/></g><g filter="url(#p)"><ellipse cx="38.418" cy="32.4" fill="#47bfff" rx="5.971" ry="15.297" style="fill:#47bfff;fill:color(display-p3 .2799 .748 1);fill-opacity:1" transform="rotate(37.892 38.418 32.4)"/></g></g><defs><filter id="b" width="60.045" height="41.654" x="-19.77" y="16.149" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="c" width="90.34" height="51.437" x="-54.613" y="-7.533" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="d" width="79.355" height="29.4" x="-49.64" y="2.03" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="e" width="79.579" height="29.4" x="-45.045" y="20.029" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="f" width="79.579" height="29.4" x="-43.513" y="21.178" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="g" width="74.749" height="58.852" x="15.756" y="-17.901" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="7.659"/></filter><filter id="h" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="i" width="61.377" height="25.362" x="23.548" y="2.284" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="j" width="56.045" height="63.649" x="-27.636" y="-22.853" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="k" width="54.814" height="64.646" x="20.116" y="-38.415" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="l" width="33.541" height="35.313" x="24.641" y="-11.323" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="m" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="n" width="54.814" height="64.646" x="-29.286" y="6.009" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="o" width="54.814" height="64.646" x="8.244" y="-2.416" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter><filter id="p" width="39.409" height="43.623" x="18.713" y="10.588" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feFlood flood-opacity="0" result="BackgroundImageFix"/><feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape"/><feGaussianBlur result="effect1_foregroundBlur_2002_17158" stdDeviation="4.596"/></filter></defs></svg>
+\ No newline at end of file
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#2457D6"/><path d="M11 8h6.5a5 5 0 0 1 0 10H14v6h-3z" fill="#fff"/><circle cx="17" cy="13" r="2" fill="#2457D6"/><circle cx="24" cy="8.5" r="2.5" fill="#FFC233"/></svg>
+diff --git a/frontend/src/components/illustrations.tsx b/frontend/src/components/illustrations.tsx
+new file mode 100644
+index 0000000..505ae1c
+--- /dev/null
++++ b/frontend/src/components/illustrations.tsx
+@@ -0,0 +1,187 @@
++// Original vector art for Potential Lab. Colours come from the --lab-* tokens in index.css.
++type Art = { className?: string };
++
++const C = {
++  sky: "var(--lab-sky)",
++  tint: "var(--lab-tint)",
++  mid: "var(--lab-mid)",
++  blue: "var(--lab-blue)",
++  deep: "var(--lab-deep)",
++  sun: "var(--lab-sun)",
++  white: "#fff",
++};
++
++export function LabMark({ className }: Art) {
++  return (
++    <svg viewBox="0 0 32 32" className={className} aria-hidden>
++      <rect width="32" height="32" rx="8" fill={C.blue} />
++      <path d="M11 8h6.5a5 5 0 0 1 0 10H14v6h-3z" fill="#fff" />
++      <circle cx="17" cy="13" r="2" fill={C.blue} />
++      <circle cx="24" cy="8.5" r="2.5" fill={C.sun} />
++    </svg>
++  );
++}
++
++/** One tablet, four panels: the four ways to take a lesson. */
++export function HeroArt({ className }: Art) {
++  const bars = [14, 26, 40, 24, 46, 30, 18, 34, 12];
++  return (
++    <svg viewBox="0 0 520 400" className={className} role="img"
++         aria-label="A tablet showing one lesson as a video, audio, text and an interactive slider">
++      <circle cx="260" cy="205" r="185" fill={C.tint} />
++      <circle cx="440" cy="330" r="46" fill={C.mid} opacity=".35" />
++      <ellipse cx="260" cy="372" rx="150" ry="13" fill={C.mid} opacity=".35" />
++
++      {/* tablet */}
++      <rect x="90" y="56" width="340" height="270" rx="28" fill={C.deep} />
++      <rect x="106" y="72" width="308" height="238" rx="18" fill={C.white} />
++      <rect x="240" y="326" width="40" height="24" fill={C.deep} />
++      <rect x="205" y="348" width="110" height="10" rx="5" fill={C.deep} />
++
++      {/* watch */}
++      <rect x="118" y="84" width="140" height="104" rx="12" fill={C.tint} />
++      <circle cx="188" cy="136" r="22" fill={C.blue} />
++      <path d="M181 125v22l19-11z" fill="#fff" />
++
++      {/* listen */}
++      <rect x="268" y="84" width="140" height="104" rx="12" fill={C.tint} />
++      {bars.map((h, i) => (
++        <rect key={i} x={282 + i * 13} y={136 - h / 2} width="7" height={h} rx="3.5" fill={C.blue} />
++      ))}
++
++      {/* read */}
++      <rect x="118" y="198" width="140" height="104" rx="12" fill={C.tint} />
++      <rect x="132" y="214" width="70" height="9" rx="4.5" fill={C.deep} />
++      {[0, 1, 2, 3].map((i) => (
++        <rect key={i} x="132" y={234 + i * 16} width={i === 3 ? 62 : 112} height="6" rx="3" fill={C.mid} />
++      ))}
++
++      {/* do */}
++      <rect x="268" y="198" width="140" height="104" rx="12" fill={C.tint} />
++      <rect x="284" y="258" width="108" height="8" rx="4" fill={C.white} />
++      <rect x="284" y="258" width="62" height="8" rx="4" fill={C.blue} />
++      <circle cx="346" cy="262" r="13" fill={C.sun} stroke={C.deep} strokeWidth="3" />
++      <rect x="300" y="218" width="76" height="22" rx="11" fill={C.deep} />
++      <text x="338" y="233.5" textAnchor="middle" fontSize="12" fontWeight="600" fill="#fff">4.5 V</text>
++
++      {/* floating bits */}
++      <path d="M452 62l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill={C.sun} />
++      <circle cx="64" cy="300" r="22" fill={C.blue} />
++      <path d="M54 300l7 7 12-14" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
++      <circle cx="70" cy="96" r="7" fill={C.sun} />
++      <circle cx="484" cy="196" r="5" fill={C.deep} />
++      <path d="M40 188h20M50 178v20" stroke={C.mid} strokeWidth="4" strokeLinecap="round" />
++    </svg>
++  );
++}
++
++const Disc = () => <circle cx="60" cy="60" r="56" fill={C.tint} />;
++
++export function WatchArt({ className }: Art) {
++  return (
++    <svg viewBox="0 0 120 120" className={className} aria-hidden>
++      <Disc />
++      <rect x="20" y="32" width="80" height="54" rx="9" fill={C.deep} />
++      <rect x="26" y="38" width="68" height="42" rx="5" fill={C.white} />
++      <circle cx="60" cy="59" r="12" fill={C.blue} />
++      <path d="M56 53v12l11-6z" fill="#fff" />
++      <rect x="48" y="86" width="24" height="6" rx="3" fill={C.deep} />
++      <circle cx="96" cy="28" r="5" fill={C.sun} />
++    </svg>
++  );
++}
++
++export function ListenArt({ className }: Art) {
++  return (
++    <svg viewBox="0 0 120 120" className={className} aria-hidden>
++      <Disc />
++      <path d="M30 72a30 30 0 0 1 60 0" fill="none" stroke={C.deep} strokeWidth="8" strokeLinecap="round" />
++      <rect x="22" y="66" width="16" height="28" rx="7" fill={C.blue} />
++      <rect x="82" y="66" width="16" height="28" rx="7" fill={C.blue} />
++      <path d="M52 62q8 8 0 16M62 56q13 14 0 28" fill="none" stroke={C.sun} strokeWidth="5" strokeLinecap="round" />
++    </svg>
++  );
++}
++
++export function ReadArt({ className }: Art) {
++  return (
++    <svg viewBox="0 0 120 120" className={className} aria-hidden>
++      <Disc />
++      <path d="M60 40L28 33v52l32 7z" fill={C.white} stroke={C.deep} strokeWidth="4" strokeLinejoin="round" />
++      <path d="M60 40l32-7v52l-32 7z" fill={C.white} stroke={C.deep} strokeWidth="4" strokeLinejoin="round" />
++      {[0, 1, 2].map((i) => (
++        <g key={i}>
++          <path d={`M36 ${48 + i * 11}l17 3.5`} stroke={C.mid} strokeWidth="4" strokeLinecap="round" />
++          <path d={`M84 ${48 + i * 11}l-17 3.5`} stroke={C.mid} strokeWidth="4" strokeLinecap="round" />
++        </g>
++      ))}
++      <path d="M76 33v22l6-5 6 5V31z" fill={C.sun} />
++    </svg>
++  );
++}
++
++export function DoArt({ className }: Art) {
++  return (
++    <svg viewBox="0 0 120 120" className={className} aria-hidden>
++      <Disc />
++      <path d="M50 24h20v24l22 38a7 7 0 0 1-6 10H34a7 7 0 0 1-6-10l22-38z" fill={C.white} stroke={C.deep} strokeWidth="4" strokeLinejoin="round" />
++      <path d="M41 70h38l13 16a7 7 0 0 1-6 10H34a7 7 0 0 1-6-10z" fill={C.blue} />
++      <circle cx="52" cy="82" r="4" fill={C.sun} />
++      <circle cx="68" cy="88" r="3" fill="#fff" />
++      <rect x="46" y="20" width="28" height="8" rx="4" fill={C.deep} />
++    </svg>
++  );
++}
++
++/** Laptop that keeps working while the cloud connection is down. */
++export function OfflineArt({ className }: Art) {
++  return (
++    <svg viewBox="0 0 480 320" className={className} role="img"
++         aria-label="A laptop running a lesson while the cloud connection is crossed out">
++      <circle cx="220" cy="170" r="140" fill={C.tint} />
++      <rect x="90" y="110" width="260" height="162" rx="14" fill={C.deep} />
++      <rect x="102" y="122" width="236" height="138" rx="7" fill={C.white} />
++      <path d="M62 276h316l-14 22a8 8 0 0 1-7 4H83a8 8 0 0 1-7-4z" fill={C.mid} />
++      <rect x="116" y="136" width="108" height="76" rx="8" fill={C.tint} />
++      <circle cx="170" cy="174" r="16" fill={C.blue} />
++      <path d="M165 166v16l13-8z" fill="#fff" />
++      <rect x="236" y="138" width="86" height="10" rx="5" fill={C.deep} />
++      {[0, 1, 2].map((i) => (
++        <rect key={i} x="236" y={160 + i * 16} width={i === 2 ? 52 : 86} height="6" rx="3" fill={C.mid} />
++      ))}
++      <rect x="116" y="226" width="206" height="8" rx="4" fill={C.tint} />
++      <rect x="116" y="226" width="120" height="8" rx="4" fill={C.blue} />
++
++      {/* cloud, crossed out */}
++      <path d="M352 118a26 26 0 0 1 3-52 36 36 0 0 1 69 8 23 23 0 0 1 2 44z" fill="none" stroke={C.deep}
++            strokeWidth="5" strokeDasharray="2 11" strokeLinecap="round" />
++      <path d="M356 132l66-80" stroke={C.sun} strokeWidth="8" strokeLinecap="round" />
++      <circle cx="416" cy="226" r="22" fill={C.blue} />
++      <path d="M406 226l7 7 12-14" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
++    </svg>
++  );
++}
++
++/** Rising steps with a flag: progress. */
++export function SummitArt({ className }: Art) {
++  const fills = [C.tint, C.mid, C.mid, C.white, C.white];
++  const base = 270;
++  return (
++    <svg viewBox="0 0 480 300" className={className} aria-hidden>
++      <circle cx="120" cy="90" r="46" fill={C.white} opacity=".12" />
++      {fills.map((f, i) => {
++        const top = base - (i + 1) * 38;
++        return (
++          <g key={i}>
++            <rect x={30 + i * 84} y={top} width="84" height={base - top} rx="6" fill={f} />
++            <circle cx={72 + i * 84} cy={top + 20} r="6" fill={i === 4 ? C.sun : C.blue} opacity={i === 4 ? 1 : 0.55} />
++          </g>
++        );
++      })}
++      <path d="M366 80V26" stroke="#fff" strokeWidth="5" strokeLinecap="round" />
++      <path d="M369 28l40 14-40 14z" fill={C.sun} />
++      <path d="M62 120l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill={C.sun} />
++      <circle cx="430" cy="150" r="5" fill="#fff" opacity=".6" />
++    </svg>
++  );
++}
+diff --git a/frontend/src/components/ui/button.tsx b/frontend/src/components/ui/button.tsx
+index fe4b5b2..0f460f3 100644
+--- a/frontend/src/components/ui/button.tsx
++++ b/frontend/src/components/ui/button.tsx
+@@ -1,3 +1,4 @@
++/* eslint-disable react-refresh/only-export-components */
+ import { Button as ButtonPrimitive } from "@base-ui/react/button"
+ import { cva, type VariantProps } from "class-variance-authority"
+ import { cn } from "cn"
+diff --git a/frontend/src/index.css b/frontend/src/index.css
+index d89a533..7201011 100644
+--- a/frontend/src/index.css
++++ b/frontend/src/index.css
+@@ -7,104 +7,51 @@
+ @custom-variant dark (&:is(.dark *));
+ 
+ :root {
++  /* Potential Lab theme. 60% sky (surfaces) / 30% blue (structure, text) / 10% sun (calls to action) */
++  --lab-sky: #EEF4FF;
++  --lab-tint: #D6E4FF;
++  --lab-mid: #6C97F5;
++  --lab-blue: #2457D6;
++  --lab-deep: #0F2A66;
++  --lab-muted: #4A5F8F;
++  --lab-sun: #FFC233;
++
+   --radius: 0.75rem;
+-  --background: #F2F4F8;
+-  --foreground: #1B2236;
++  --background: var(--lab-sky);
++  --foreground: var(--lab-deep);
+   --card: #FFFFFF;
+-  --card-foreground: #1B2236;
++  --card-foreground: var(--lab-deep);
+   --popover: #FFFFFF;
+-  --popover-foreground: #1B2236;
+-  --primary: #1B2236;
++  --popover-foreground: var(--lab-deep);
++  --primary: var(--lab-blue);
+   --primary-foreground: #FFFFFF;
+-  --secondary: #E7EBF3;
+-  --secondary-foreground: #1B2236;
+-  --muted: #E7EBF3;
+-  --muted-foreground: #5A6378;
+-  --accent: #E7EBF3;
+-  --accent-foreground: #1B2236;
++  --secondary: #DCE8FF;
++  --secondary-foreground: var(--lab-deep);
++  --muted: #E3ECFF;
++  --muted-foreground: var(--lab-muted);
++  --accent: #DCE8FF;
++  --accent-foreground: var(--lab-deep);
+   --destructive: #B42318;
+-  --border: #DDE2EC;
+-  --input: #C9D0DD;
+-  --ring: #4150E0;
+-
+-  --watch: #4150E0;
+-  --watch-ink: #2F3BB0;
+-  --listen: #D6408E;
+-  --listen-ink: #A82A6C;
+-  --read: #D49A1F;
+-  --read-ink: #8A5A00;
+-  --do: #12A594;
+-  --do-ink: #0B6E63;
+-
+-  --border: oklch(0.922 0.005 34.3);
+-  --accent: oklch(0.96 0.002 17.2);
+-
+-  --background: oklch(1 0 0);
+-
+-  --foreground: oklch(0.147 0.004 49.3);
+-
+-  --card: oklch(1 0 0);
+-
+-  --card-foreground: oklch(0.147 0.004 49.3);
+-
+-  --popover: oklch(1 0 0);
+-
+-  --popover-foreground: oklch(0.147 0.004 49.3);
+-
+-  --primary: oklch(0.214 0.009 43.1);
+-
+-  --primary-foreground: oklch(0.986 0.002 67.8);
+-
+-  --secondary: oklch(0.96 0.002 17.2);
+-
+-  --secondary-foreground: oklch(0.214 0.009 43.1);
+-
+-  --muted: oklch(0.96 0.002 17.2);
+-
+-  --muted-foreground: oklch(0.547 0.021 43.1);
+-
+-  --accent-foreground: oklch(0.214 0.009 43.1);
+-
+-  --destructive: oklch(0.577 0.245 27.325);
+-
+-  --input: oklch(0.922 0.005 34.3);
+-
+-  --ring: oklch(0.714 0.014 41.2);
+-
+-  --chart-1: oklch(0.868 0.007 39.5);
+-
+-  --chart-2: oklch(0.547 0.021 43.1);
+-
+-  --chart-3: oklch(0.438 0.017 39.3);
+-
+-  --chart-4: oklch(0.367 0.016 35.7);
+-
+-  --chart-5: oklch(0.268 0.011 36.5);
+-
+-  --radius: 0.625rem;
+-
+-  --sidebar: oklch(0.986 0.002 67.8);
+-
+-  --sidebar-foreground: oklch(0.147 0.004 49.3);
+-
+-  --sidebar-primary: oklch(0.214 0.009 43.1);
+-
+-  --sidebar-primary-foreground: oklch(0.986 0.002 67.8);
+-
+-  --sidebar-accent: oklch(0.96 0.002 17.2);
+-
+-  --sidebar-accent-foreground: oklch(0.214 0.009 43.1);
+-
+-  --sidebar-border: oklch(0.922 0.005 34.3);
+-
+-  --sidebar-ring: oklch(0.714 0.014 41.2)
+-}
+-
+-code {
+-  font-size: 15px;
+-  line-height: 135%;
+-  padding: 4px 8px;
+-  background: var(--code-bg);
++  --border: #C9D8F4;
++  --input: #B3C6EC;
++  --ring: var(--lab-blue);
++
++  /* Lesson-format hues (Watch / Listen / Read / Do), used only inside lesson components */
++  --watch: #4150E0;  --watch-ink: #2F3BB0;
++  --listen: #D6408E; --listen-ink: #A82A6C;
++  --read: #D49A1F;   --read-ink: #8A5A00;
++  --do: #12A594;     --do-ink: #0B6E63;
++
++  --chart-1: #6C97F5; --chart-2: #2457D6; --chart-3: #0F2A66; --chart-4: #FFC233; --chart-5: #4A5F8F;
++
++  --sidebar: #FFFFFF;
++  --sidebar-foreground: var(--lab-deep);
++  --sidebar-primary: var(--lab-blue);
++  --sidebar-primary-foreground: #FFFFFF;
++  --sidebar-accent: #DCE8FF;
++  --sidebar-accent-foreground: var(--lab-deep);
++  --sidebar-border: var(--border);
++  --sidebar-ring: var(--lab-blue);
+ }
+ 
+ @theme inline {
+@@ -162,11 +109,27 @@ code {
+ 
+ 
+ @layer base {
+-  body { font-family: var(--font-sans); }
++  * { @apply border-border outline-ring/50; }
++  body { @apply bg-background text-foreground; font-family: var(--font-sans); }
+   h1, h2, h3 { font-family: var(--font-display); }
+   :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+ }
+ 
++@media (prefers-reduced-motion: no-preference) {
++  html { scroll-behavior: smooth; }
++}
++
++@theme inline {
++  --font-lab: "Lexend Variable", ui-sans-serif, system-ui, sans-serif;
++  --color-lab-sky: var(--lab-sky);
++  --color-lab-tint: var(--lab-tint);
++  --color-lab-mid: var(--lab-mid);
++  --color-lab-blue: var(--lab-blue);
++  --color-lab-deep: var(--lab-deep);
++  --color-lab-muted: var(--lab-muted);
++  --color-lab-sun: var(--lab-sun);
++}
++
+ /* Login artwork: strands draw in once */
+ .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.3s cubic-bezier(.2,.7,.2,1) forwards; }
+ @keyframes draw { to { stroke-dashoffset: 0; } }
+diff --git a/frontend/src/lib/modes.ts b/frontend/src/lib/modes.ts
+index a0f5b12..9d29957 100644
+--- a/frontend/src/lib/modes.ts
++++ b/frontend/src/lib/modes.ts
+@@ -1,6 +1,6 @@
+ import { BookOpen, Eye, Hand, Headphones, type LucideIcon } from "lucide-react";
+ 
+-export const APP_NAME = "Fourfold"; // placeholder name: change here only
++export const APP_NAME = "Potential Lab";
+ 
+ export type ModeId = "watch" | "listen" | "read" | "do";
+ 
+diff --git a/frontend/src/main.tsx b/frontend/src/main.tsx
+index 1592b79..f9f51b5 100644
+--- a/frontend/src/main.tsx
++++ b/frontend/src/main.tsx
+@@ -1,6 +1,7 @@
+ import { StrictMode } from 'react'
+ import { createRoot } from 'react-dom/client'
+ import "@fontsource-variable/bricolage-grotesque";
++import "@fontsource-variable/lexend";
+ import "@fontsource/atkinson-hyperlegible/400.css";
+ import "@fontsource/atkinson-hyperlegible/700.css";
+ import './index.css'
+diff --git a/frontend/src/pages/AdminPage.tsx b/frontend/src/pages/AdminPage.tsx
+index 8f2d953..2d6fefd 100644
+--- a/frontend/src/pages/AdminPage.tsx
++++ b/frontend/src/pages/AdminPage.tsx
+@@ -25,7 +25,7 @@ export default function AdminPage() {
+   }
+ 
+   function exportJson() {
+-    const data = (users ?? []).map(({ salt, passwordHash, ...rest }) => rest); // credentials excluded
++    const data = (users ?? []).map((u) => ({ id: u.id, name: u.name, email: u.email, provider: u.provider, createdAt: u.createdAt })); // credentials excluded
+     const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: "application/json" }));
+     Object.assign(document.createElement("a"), { href: url, download: "accounts.json" }).click();
+     URL.revokeObjectURL(url);
+diff --git a/frontend/src/pages/Onboarding.tsx b/frontend/src/pages/Onboarding.tsx
+index f450565..8a0d2a8 100644
+--- a/frontend/src/pages/Onboarding.tsx
++++ b/frontend/src/pages/Onboarding.tsx
+@@ -1,38 +1,232 @@
++import { useState } from "react";
+ import { Link } from "react-router-dom";
+-import { Button } from "@/components/ui/button";
+-import { buttonVariants } from "@/components/ui/button";
++import { Calculator, ChefHat, Code, Cpu, Languages, Mic, Music, Palette, Check } from "lucide-react";
++import { APP_NAME } from "@/lib/modes";
++import {
++  DoArt, HeroArt, LabMark, ListenArt, OfflineArt, ReadArt, SummitArt, WatchArt,
++} from "@/components/illustrations";
+ 
+-const FEATURES = [
+-  { t: "Works offline", d: "Core features keep running with no internet." },
+-  { t: "Smart routing", d: "Tasks run on your device or the cloud, whichever is faster." },
+-  { t: "Private by default", d: "Sensitive data stays local unless you allow otherwise." },
++const CTA =
++  "inline-flex items-center justify-center rounded-full bg-lab-sun px-8 py-3.5 text-base font-semibold text-lab-deep hover:brightness-95";
++
++const FORMATS = [
++  { Art: WatchArt, name: "Watch", text: "See how it works. Animated diagrams show the idea moving, not just described." },
++  { Art: ListenArt, name: "Listen", text: "Hear it explained. Narration plays on your device, so you can learn with your eyes busy." },
++  { Art: ReadArt, name: "Read", text: "Skim the key points. Short notes and key terms you can keep and come back to." },
++  { Art: DoArt, name: "Do", text: "Try it yourself. Drag, tweak and test until the idea clicks." },
+ ];
+ 
+-export default function Onboarding() {
+-  return (
+-    <div className="min-h-screen flex flex-col items-center justify-center gap-10 p-6 text-center">
+-      <div className="space-y-3 max-w-xl">
+-        <h1 className="text-4xl font-bold tracking-tight">Hybrid AI</h1>
+-        <p className="text-muted-foreground">
+-          Conversation, vision, OCR and speech tools that adapt to your connection.
+-        </p>
+-      </div>
++const STEPS = [
++  { t: "Pick a skill", d: "Start with electronics, a language or a coding topic, or ask the tutor for something new." },
++  { t: "Take a lesson any way you like", d: "Begin with whichever format feels natural. Switch the moment it stops working." },
++  { t: "Practise it", d: "Short exercises check what you took in, with feedback you can act on straight away." },
++  { t: "See your balance", d: "Your dashboard shows which formats you lean on and nudges you to try the others." },
++];
+ 
+-      <div className="grid gap-3 sm:grid-cols-3 max-w-3xl w-full opacity-70">
+-        {FEATURES.map((f) => (
+-          <div key={f.t} className="rounded-lg border p-4 text-left">
+-            <div className="text-sm font-medium">{f.t}</div>
+-            <div className="text-xs text-muted-foreground mt-1">{f.d}</div>
+-          </div>
++const SKILLS = [
++  { Icon: Cpu, t: "Electronics" }, { Icon: Languages, t: "Languages" }, { Icon: Code, t: "Coding" },
++  { Icon: Music, t: "Music" }, { Icon: Palette, t: "Design" }, { Icon: Mic, t: "Public speaking" },
++  { Icon: Calculator, t: "Maths" }, { Icon: ChefHat, t: "Cooking" },
++];
++
++const AUDIENCE = [
++  { t: "Students", d: "Turn a confusing chapter into something you can see, hear and try before the exam." },
++  { t: "Makers and hobbyists", d: "Pick up a new tool or technique at the bench, with lessons that keep working offline." },
++  { t: "Career switchers", d: "Build a new skill in short sessions that fit around work, one format at a time." },
++];
++
++const FAQ = [
++  { q: "Do I need an internet connection?", a: "No. Lessons, narration and exercises run on your device. Extras like the AI tutor will use the cloud when you're online and fall back gracefully when you're not." },
++  { q: "What are the four formats?", a: "Watch is an animated diagram, Listen is spoken narration, Read is short notes with key terms, and Do is a hands-on exercise. Every lesson has all four." },
++  { q: "Which skills can I learn?", a: "This demo includes electronics basics. More skills are coming, and the tutor is meant to build a lesson on almost anything you ask for." },
++  { q: "Is my data private?", a: "In this demo, your account and progress are stored on this device only. Nothing is shared unless you choose to." },
++  { q: "Does it cost anything?", a: "This is a demo build, so there is nothing to pay for." },
++];
++
++function TryOne() {
++  const [pick, setPick] = useState<string | null>(null);
++  const options = ["9 V", "4.5 V", "3 V", "0 V"];
++  const right = pick === "4.5 V";
++  return (
++    <div className="rounded-3xl bg-lab-sky p-6 md:p-8">
++      <p className="text-lg font-medium">
++        Two equal resistors share a 9 V battery in series. What is the voltage across just one of them?
++      </p>
++      <div role="group" aria-label="Answers" className="mt-5 grid grid-cols-2 gap-3">
++        {options.map((o) => (
++          <button key={o} type="button" aria-pressed={pick === o} onClick={() => setPick(o)}
++                  className={`rounded-2xl border-2 px-4 py-3 text-lg font-semibold ${
++                    pick === o
++                      ? right ? "border-lab-blue bg-lab-blue text-white" : "border-lab-deep bg-white"
++                      : "border-lab-tint bg-white hover:border-lab-mid"}`}>
++            {o}
++          </button>
+         ))}
+       </div>
++      <p role="status" className="mt-5 min-h-16 text-base">
++        {pick === null && "Pick an answer. You can try again as often as you like."}
++        {pick !== null && !right && "Not quite. The same current flows through both, so equal resistors take equal shares. Try another."}
++        {right && (
++          <span className="flex items-start gap-2">
++            <Check className="mt-1 size-5 shrink-0 text-lab-blue" aria-hidden />
++            <span>Right. Equal resistors split the supply equally: 9 V ÷ 2 = 4.5 V. <Link to="/login" className="font-semibold underline underline-offset-4">Log in to see this lesson all four ways</Link>.</span>
++          </span>
++        )}
++      </p>
++    </div>
++  );
++}
+ 
+-      <div className="flex flex-col items-center gap-2">
+-        <Link to="/login" className={buttonVariants({ size: "lg", className: "px-12" })}>Log in</Link>
+-        <Link to="/login?mode=signup" className="text-xs text-muted-foreground underline">
+-          Create an account
++export default function Onboarding() {
++  return (
++    <div className="min-h-screen bg-lab-sky font-lab text-lab-deep [&_:is(h1,h2,h3)]:font-lab">
++      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
++        <Link to="/" className="flex items-center gap-2.5">
++          <LabMark className="size-8" />
++          <span className="text-xl font-semibold">{APP_NAME}</span>
+         </Link>
+-      </div>
++        <nav aria-label="Page sections" className="hidden gap-8 text-sm md:flex">
++          <a href="#formats" className="hover:underline">Four ways</a>
++          <a href="#how" className="hover:underline">How it works</a>
++          <a href="#skills" className="hover:underline">Skills</a>
++          <a href="#faq" className="hover:underline">Questions</a>
++        </nav>
++        <div className="flex items-center gap-4">
++          <Link to="/login?mode=signup" className="hidden text-sm font-medium underline-offset-4 hover:underline sm:inline">Create account</Link>
++          <Link to="/login" className="rounded-full bg-lab-sun px-5 py-2 text-sm font-semibold hover:brightness-95">Log in</Link>
++        </div>
++      </header>
++
++      <section className="mx-auto grid max-w-6xl items-center gap-10 px-6 pb-16 pt-6 md:grid-cols-2 md:pb-24">
++        <div className="space-y-6">
++          <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight md:text-6xl">Learn any skill, your way.</h1>
++          <p className="max-w-md text-lg leading-relaxed text-lab-muted">
++            Every lesson comes as a diagram, a narration, a short read and something to try. Pick one, mix them, or use all four.
++          </p>
++          <div className="flex flex-wrap items-center gap-5">
++            <Link to="/login" className={CTA}>Log in</Link>
++            <Link to="/login?mode=signup" className="text-base font-medium underline underline-offset-4">Create an account</Link>
++          </div>
++          <p className="text-sm text-lab-muted">Works without internet. Your lessons and progress stay on this device.</p>
++        </div>
++        <HeroArt className="mx-auto w-full max-w-lg" />
++      </section>
++
++      <section className="bg-white">
++        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 md:grid-cols-[1fr_1.1fr] md:py-20">
++          <div className="space-y-4">
++            <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Try one right now.</h2>
++            <p className="max-w-md text-lg leading-relaxed text-lab-muted">
++              Thirty seconds, no sign-up. This is the kind of question every lesson ends with, and the same idea is waiting for you as a diagram, audio, notes and a slider.
++            </p>
++          </div>
++          <TryOne />
++        </div>
++      </section>
++
++      <section id="formats" className="mx-auto max-w-6xl px-6 py-16 md:py-24">
++        <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">One lesson, four ways to take it.</h2>
++        <p className="mt-3 max-w-xl text-lg text-lab-muted">The formats stay in step, so switching never loses your place.</p>
++        <div className="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
++          {FORMATS.map(({ Art, name, text }) => (
++            <div key={name}>
++              <Art className="size-28" />
++              <h3 className="mt-4 text-xl font-semibold">{name}</h3>
++              <p className="mt-2 leading-relaxed text-lab-muted">{text}</p>
++            </div>
++          ))}
++        </div>
++      </section>
++
++      <section id="how" className="bg-lab-blue text-white">
++        <div className="mx-auto max-w-6xl px-6 py-16 md:py-24">
++          <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">From curious to capable in four steps.</h2>
++          <ol className="mt-12 grid gap-10 md:grid-cols-4">
++            {STEPS.map((s, i) => (
++              <li key={s.t}>
++                <span className="flex size-10 items-center justify-center rounded-full bg-lab-sun text-lg font-semibold text-lab-deep">{i + 1}</span>
++                <h3 className="mt-4 text-xl font-semibold">{s.t}</h3>
++                <p className="mt-2 leading-relaxed text-white/85">{s.d}</p>
++              </li>
++            ))}
++          </ol>
++        </div>
++      </section>
++
++      <section id="skills" className="mx-auto max-w-6xl px-6 py-16 md:py-24">
++        <h2 className="max-w-2xl text-3xl font-semibold tracking-tight md:text-4xl">Start with something you want to be able to do.</h2>
++        <div className="mt-10 flex flex-wrap gap-3">
++          {SKILLS.map(({ Icon, t }) => (
++            <Link key={t} to="/login" className="flex items-center gap-2 rounded-full border-2 border-lab-tint bg-white px-5 py-3 text-lg font-medium hover:border-lab-blue">
++              <Icon className="size-5 text-lab-blue" aria-hidden /> {t}
++            </Link>
++          ))}
++        </div>
++        <p className="mt-5 text-lab-muted">The demo ships with electronics basics. Ask the tutor for anything else.</p>
++      </section>
++
++      <section className="bg-white">
++        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-16 md:grid-cols-2 md:py-24">
++          <OfflineArt className="mx-auto w-full max-w-md" />
++          <div>
++            <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Keeps working when your connection doesn't.</h2>
++            <dl className="mt-8 space-y-6">
++              <div><dt className="text-lg font-semibold">Runs on your device</dt>
++                <dd className="mt-1 leading-relaxed text-lab-muted">Lessons, narration and exercises load from this device, so a dropped signal never stops you mid-lesson.</dd></div>
++              <div><dt className="text-lg font-semibold">Uses the cloud when it helps</dt>
++                <dd className="mt-1 leading-relaxed text-lab-muted">With a good connection, heavier jobs like the tutor and note scanning can run online and finish faster.</dd></div>
++              <div><dt className="text-lg font-semibold">Private by default</dt>
++                <dd className="mt-1 leading-relaxed text-lab-muted">Your notes and progress stay on this device unless you choose to share them.</dd></div>
++            </dl>
++          </div>
++        </div>
++      </section>
++
++      <section className="mx-auto max-w-6xl px-6 py-16 md:py-24">
++        <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Made for people who learn by doing.</h2>
++        <div className="mt-10 grid gap-8 md:grid-cols-3 md:divide-x md:divide-lab-tint">
++          {AUDIENCE.map((a) => (
++            <div key={a.t} className="md:px-8 md:first:pl-0 md:last:pr-0">
++              <h3 className="text-xl font-semibold">{a.t}</h3>
++              <p className="mt-2 leading-relaxed text-lab-muted">{a.d}</p>
++            </div>
++          ))}
++        </div>
++      </section>
++
++      <section id="faq" className="mx-auto max-w-6xl px-6 pb-16 md:pb-24">
++        <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">Questions, answered.</h2>
++        <div className="mt-8 max-w-3xl divide-y divide-lab-tint border-y border-lab-tint">
++          {FAQ.map((f) => (
++            <details key={f.q} className="group py-5">
++              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium">
++                {f.q}
++                <span aria-hidden className="text-2xl leading-none text-lab-blue group-open:rotate-45">+</span>
++              </summary>
++              <p className="mt-3 max-w-prose leading-relaxed text-lab-muted">{f.a}</p>
++            </details>
++          ))}
++        </div>
++      </section>
++
++      <section className="bg-lab-blue text-white">
++        <div className="mx-auto grid max-w-6xl items-center gap-10 px-6 py-16 md:grid-cols-2 md:py-20">
++          <div className="space-y-6">
++            <h2 className="text-3xl font-semibold tracking-tight md:text-5xl">Start with one lesson.</h2>
++            <p className="max-w-md text-lg text-white/85">Pick it up in whichever format suits you today. Switch tomorrow if it doesn't.</p>
++            <div className="flex flex-wrap items-center gap-5">
++              <Link to="/login" className={CTA}>Log in</Link>
++              <Link to="/login?mode=signup" className="text-base font-medium underline underline-offset-4">Create an account</Link>
++            </div>
++          </div>
++          <SummitArt className="mx-auto w-full max-w-md" />
++        </div>
++      </section>
++
++      <footer className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-6 py-8 text-sm text-lab-muted">
++        <span className="flex items-center gap-2"><LabMark className="size-5" /> {APP_NAME}</span>
++        <span>Demo build. Accounts are stored on this device only.</span>
++      </footer>
+     </div>
+   );
+-}
+\ No newline at end of file
++}

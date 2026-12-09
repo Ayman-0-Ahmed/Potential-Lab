@@ -2,12 +2,7 @@ import { MODES, STYLE, type ModeId } from "@/lib/modes";
 
 export function StrandMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 28 28" className={className} aria-hidden>
-      <rect x="2" y="2" width="24" height="4" rx="2" fill="var(--watch)" />
-      <rect x="2" y="9" width="17" height="4" rx="2" fill="var(--listen)" />
-      <rect x="2" y="16" width="21" height="4" rx="2" fill="var(--read)" />
-      <rect x="2" y="23" width="12" height="4" rx="2" fill="var(--do)" />
-    </svg>
+    <img src="/favicon.png" alt="" className={className} />
   );
 }
 

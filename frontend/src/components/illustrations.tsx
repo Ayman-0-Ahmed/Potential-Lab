@@ -13,12 +13,7 @@ const C = {
 
 export function LabMark({ className }: Art) {
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      <rect width="32" height="32" rx="8" fill={C.blue} />
-      <path d="M11 8h6.5a5 5 0 0 1 0 10H14v6h-3z" fill="#fff" />
-      <circle cx="17" cy="13" r="2" fill={C.blue} />
-      <circle cx="24" cy="8.5" r="2.5" fill={C.sun} />
-    </svg>
+    <img src="/favicon.png" alt="" className={className} />
   );
 }
 

@@ -4,6 +4,7 @@ import { PublicOnly, RequireAuth } from "@/routes/guards";
 import AppLayout from "@/layouts/AppLayout";
 import Onboarding from "@/pages/Onboarding";
 import LoginPage from "@/pages/LoginPage";
+import SignupPage from "@/pages/SignupPage";
 import AdminPage from "@/pages/AdminPage";
 import Dashboard from "@/pages/Dashboard";
 import ModulePage from "@/pages/ModulePage";
@@ -16,6 +17,7 @@ const router = createBrowserRouter([
     children: [
       { path: "/", element: <Onboarding /> },
       { path: "/login", element: <LoginPage /> },
+      { path: "/signup", element: <SignupPage /> },
     ],
   },
   { path: "/admin", element: <AdminPage /> },

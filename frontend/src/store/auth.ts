@@ -1,13 +1,13 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { db, type LocalUser } from "@/lib/db";
+import { db, type LocalUser, type VarkProfile } from "@/lib/db";
 import { hashPassword, newSalt } from "@/lib/crypto";
 
-export type SessionUser = Pick<LocalUser, "id" | "email" | "name" | "provider">;
+export type SessionUser = Pick<LocalUser, "id" | "email" | "name" | "provider" | "varkProfile">;
 type Social = Exclude<LocalUser["provider"], "email">;
 
 const norm = (e: string) => e.trim().toLowerCase();
-const toSession = (u: LocalUser): SessionUser => ({ id: u.id, email: u.email, name: u.name, provider: u.provider });
+const toSession = (u: LocalUser): SessionUser => ({ id: u.id, email: u.email, name: u.name, provider: u.provider, varkProfile: u.varkProfile });
 
 // Exported so the admin page can seed demo accounts without logging in as them.
 export async function createEmailUser(name: string, email: string, password: string): Promise<LocalUser> {
@@ -27,6 +27,7 @@ type AuthState = {
   signUp: (name: string, email: string, password: string) => Promise<void>;
   signIn: (email: string, password: string) => Promise<void>;
   socialSignIn: (provider: Social) => Promise<void>;
+  saveVarkProfile: (profile: VarkProfile) => Promise<void>;
   signOut: () => void;
 };
 
@@ -53,6 +54,14 @@ export const useAuth = create<AuthState>()(
           await db.users.add(u);
         }
         set({ user: toSession(u) });
+      },
+      saveVarkProfile: async (profile) => {
+        set((state) => {
+          if (!state.user) return state;
+          const nextUser = { ...state.user, varkProfile: profile };
+          void db.users.update(state.user.id, { varkProfile: profile });
+          return { user: nextUser };
+        });
       },
       signOut: () => set({ user: null }),
     }),

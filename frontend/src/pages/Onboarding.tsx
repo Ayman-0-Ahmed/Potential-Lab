@@ -92,7 +92,7 @@ export default function Onboarding() {
           <a href="#faq" className="hover:underline">Questions</a>
         </nav>
         <div className="flex items-center gap-4">
-          <Link to="/login?mode=signup" className="hidden text-sm font-medium underline-offset-4 hover:underline sm:inline">Create account</Link>
+          <Link to="/signup" className="hidden text-sm font-medium underline-offset-4 hover:underline sm:inline">Create account</Link>
           <Link to="/login" className="rounded-full bg-lab-sun px-5 py-2 text-sm font-semibold hover:brightness-95">Log in</Link>
         </div>
       </header>
@@ -105,7 +105,7 @@ export default function Onboarding() {
           </p>
           <div className="flex flex-wrap items-center gap-5">
             <Link to="/login" className={CTA}>Log in</Link>
-            <Link to="/login?mode=signup" className="text-base font-medium underline underline-offset-4">Create an account</Link>
+            <Link to="/signup" className="text-base font-medium underline underline-offset-4">Create an account</Link>
           </div>
           <p className="text-sm text-lab-muted">Works without internet. Your lessons and progress stay on this device.</p>
         </div>
@@ -216,7 +216,7 @@ export default function Onboarding() {
             <p className="max-w-md text-lg text-white/85">Pick it up in whichever format suits you today. Switch tomorrow if it doesn't.</p>
             <div className="flex flex-wrap items-center gap-5">
               <Link to="/login" className={CTA}>Log in</Link>
-              <Link to="/login?mode=signup" className="text-base font-medium underline underline-offset-4">Create an account</Link>
+              <Link to="/signup" className="text-base font-medium underline underline-offset-4">Create an account</Link>
             </div>
           </div>
           <SummitArt className="mx-auto w-full max-w-md" />
