@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 
 const FEATURES = [
   { t: "Works offline", d: "Core features keep running with no internet." },
@@ -27,9 +28,7 @@ export default function Onboarding() {
       </div>
 
       <div className="flex flex-col items-center gap-2">
-        <Button asChild size="lg" className="px-12 text-base">
-          <Link to="/login">Log in</Link>
-        </Button>
+        <Link to="/login" className={buttonVariants({ size: "lg", className: "px-12" })}>Log in</Link>
         <Link to="/login?mode=signup" className="text-xs text-muted-foreground underline">
           Create an account
         </Link>
