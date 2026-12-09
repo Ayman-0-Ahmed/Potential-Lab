@@ -1,12 +1,16 @@
 import Dexie, { type EntityTable } from "dexie";
 
-import type { ModeId } from "./modes";
-
-export type VarkProfile = {
-  scores: Record<ModeId, number>;
-  mix: Record<ModeId, number>;
-  completedAt: number;
+export type VisualRound = {
+  shown: string[];            // icon ids in the order they were shown
+  answer: (string | null)[];  // icon ids the user placed, in order
+  positionsCorrect: number;   // icons in exactly the right slot
+  itemsRecalled: number;      // icons remembered at all, in any slot
 };
+
+export type VisualResult = { rounds: VisualRound[]; score: number; completedAt: number };
+
+/** One entry per VARK test. Only the visual test exists so far. */
+export type VarkResults = { visual?: VisualResult };
 
 export interface LocalUser {
   id: string;
@@ -16,7 +20,7 @@ export interface LocalUser {
   salt?: string;          // email accounts only
   passwordHash?: string;  // email accounts only
   createdAt: number;
-  varkProfile?: VarkProfile;
+  vark?: VarkResults;
 }
 
 export const db = new Dexie("hybrid-ai") as Dexie & {

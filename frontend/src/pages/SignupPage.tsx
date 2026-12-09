@@ -46,7 +46,9 @@ export default function SignupPage() {
     setError(null);
     try {
       await fn();
-      navigate("/dashboard", { replace: true });
+      // Brand-new accounts take the visual test first; returning demo accounts go to the dashboard.
+      const tested = Boolean(useAuth.getState().user?.vark?.visual);
+      navigate(tested ? "/dashboard" : "/test/visual", { replace: true });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong. Try again.");
       setBusy(false);

@@ -1,13 +1,13 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { db, type LocalUser, type VarkProfile } from "@/lib/db";
+import { db, type LocalUser, type VisualResult } from "@/lib/db";
 import { hashPassword, newSalt } from "@/lib/crypto";
 
-export type SessionUser = Pick<LocalUser, "id" | "email" | "name" | "provider" | "varkProfile">;
+export type SessionUser = Pick<LocalUser, "id" | "email" | "name" | "provider" | "vark">;
 type Social = Exclude<LocalUser["provider"], "email">;
 
 const norm = (e: string) => e.trim().toLowerCase();
-const toSession = (u: LocalUser): SessionUser => ({ id: u.id, email: u.email, name: u.name, provider: u.provider, varkProfile: u.varkProfile });
+const toSession = (u: LocalUser): SessionUser => ({ id: u.id, email: u.email, name: u.name, provider: u.provider, vark: u.vark });
 
 // Exported so the admin page can seed demo accounts without logging in as them.
 export async function createEmailUser(name: string, email: string, password: string): Promise<LocalUser> {
@@ -27,13 +27,13 @@ type AuthState = {
   signUp: (name: string, email: string, password: string) => Promise<void>;
   signIn: (email: string, password: string) => Promise<void>;
   socialSignIn: (provider: Social) => Promise<void>;
-  saveVarkProfile: (profile: VarkProfile) => Promise<void>;
+  saveVisualResult: (result: VisualResult) => Promise<void>;
   signOut: () => void;
 };
 
 export const useAuth = create<AuthState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       user: null,
       signUp: async (name, email, password) => {
         set({ user: toSession(await createEmailUser(name, email, password)) });
@@ -55,13 +55,12 @@ export const useAuth = create<AuthState>()(
         }
         set({ user: toSession(u) });
       },
-      saveVarkProfile: async (profile) => {
-        set((state) => {
-          if (!state.user) return state;
-          const nextUser = { ...state.user, varkProfile: profile };
-          void db.users.update(state.user.id, { varkProfile: profile });
-          return { user: nextUser };
-        });
+      saveVisualResult: async (visual) => {
+        const current = get().user;
+        if (!current) return;
+        const vark = { ...current.vark, visual };
+        await db.users.update(current.id, { vark });
+        set({ user: { ...current, vark } });
       },
       signOut: () => set({ user: null }),
     }),

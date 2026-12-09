@@ -7,6 +7,7 @@ import LoginPage from "@/pages/LoginPage";
 import SignupPage from "@/pages/SignupPage";
 import AdminPage from "@/pages/AdminPage";
 import Dashboard from "@/pages/Dashboard";
+import VisualTest from "@/pages/VisualTest";
 import ModulePage from "@/pages/ModulePage";
 
 const queryClient = new QueryClient();
@@ -24,6 +25,7 @@ const router = createBrowserRouter([
   {
     element: <RequireAuth />,
     children: [
+      { path: "test/visual", element: <VisualTest /> },
       {
         element: <AppLayout />,
         children: [

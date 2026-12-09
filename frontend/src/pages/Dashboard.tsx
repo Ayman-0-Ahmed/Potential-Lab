@@ -1,65 +1,13 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, Clock3, Play, RotateCcw, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Brain, Clock3, Play, RotateCcw } from "lucide-react";
 import { useAuth } from "@/store/auth";
-import { MODES, STYLE, type ModeId } from "@/lib/modes";
+import { MODES, STYLE } from "@/lib/modes";
 import { SKILLS } from "@/data/sample";
 
 function greeting() {
   const hour = new Date().getHours();
   return hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
 }
-
-const QUESTIONS: { prompt: string; options: { label: string; detail: string; mode: ModeId }[] }[] = [
-  { prompt: "When learning something unfamiliar, what helps you start?", options: [
-    { label: "A diagram", detail: "I can see the parts and their connections.", mode: "watch" },
-    { label: "A spoken explanation", detail: "I follow a clear voice through the idea.", mode: "listen" },
-    { label: "Written notes", detail: "I prefer a clear sequence I can scan.", mode: "read" },
-    { label: "Trying it", detail: "I learn fastest by moving and adjusting.", mode: "do" },
-  ]},
-  { prompt: "You have 20 minutes to understand a new tool. You choose:", options: [
-    { label: "A short product demo", detail: "Show me what the controls do.", mode: "watch" },
-    { label: "A podcast-style overview", detail: "Talk me through it naturally.", mode: "listen" },
-    { label: "A step-by-step guide", detail: "Give me written instructions.", mode: "read" },
-    { label: "A hands-on sandbox", detail: "Let me discover it by using it.", mode: "do" },
-  ]},
-  { prompt: "Which reminder is easiest to use later?", options: [
-    { label: "A labelled visual map", detail: "I remember shapes and positions.", mode: "watch" },
-    { label: "A key phrase", detail: "I remember how it sounded.", mode: "listen" },
-    { label: "A summary card", detail: "I remember points in written form.", mode: "read" },
-    { label: "A repeated action", detail: "I remember what I did.", mode: "do" },
-  ]},
-  { prompt: "When instructions become confusing, you usually:", options: [
-    { label: "Look for a picture", detail: "I need to see the relationship.", mode: "watch" },
-    { label: "Ask someone to explain", detail: "I need to hear it another way.", mode: "listen" },
-    { label: "Re-read the text", detail: "I need to inspect the wording.", mode: "read" },
-    { label: "Test the next step", detail: "I need a result to react to.", mode: "do" },
-  ]},
-  { prompt: "A good lesson for you feels:", options: [
-    { label: "Animated and visual", detail: "Ideas move across the screen.", mode: "watch" },
-    { label: "Conversational", detail: "It sounds like a guided discussion.", mode: "listen" },
-    { label: "Concise and structured", detail: "Key points are easy to review.", mode: "read" },
-    { label: "Active and practical", detail: "Every idea has something to try.", mode: "do" },
-  ]},
-  { prompt: "How do you prefer to practise a new skill?", options: [
-    { label: "Watch examples", detail: "Observe a few different approaches.", mode: "watch" },
-    { label: "Explain it aloud", detail: "Teach the idea back to myself.", mode: "listen" },
-    { label: "Write a checklist", detail: "Turn the process into clear steps.", mode: "read" },
-    { label: "Repeat the task", detail: "Improve through direct practice.", mode: "do" },
-  ]},
-  { prompt: "What makes a topic memorable?", options: [
-    { label: "A vivid example", detail: "The image stays in my mind.", mode: "watch" },
-    { label: "A strong explanation", detail: "The wording or tone stands out.", mode: "listen" },
-    { label: "A useful reference", detail: "I can return to the exact notes.", mode: "read" },
-    { label: "A successful attempt", detail: "Doing it gives me the memory.", mode: "do" },
-  ]},
-  { prompt: "On your ideal learning day, you would:", options: [
-    { label: "Explore diagrams", detail: "Follow ideas visually.", mode: "watch" },
-    { label: "Listen and discuss", detail: "Learn through explanation.", mode: "listen" },
-    { label: "Read and annotate", detail: "Build a personal set of notes.", mode: "read" },
-    { label: "Build and test", detail: "Turn understanding into action.", mode: "do" },
-  ]},
-];
 
 const LESSONS = [
   { title: "Voltage, resistance and current", subtitle: "Electronics basics", type: "VIDEO + INTERACTIVE", progress: 68, href: "/chat?skill=Electronics", accent: "bg-watch" },
@@ -69,84 +17,7 @@ const LESSONS = [
 
 export default function Dashboard() {
   const user = useAuth((state) => state.user);
-  const saveVarkProfile = useAuth((state) => state.saveVarkProfile);
-  const [questionIndex, setQuestionIndex] = useState(0);
-  const [answers, setAnswers] = useState<(ModeId | null)[]>(Array(QUESTIONS.length).fill(null));
-  const [retake, setRetake] = useState(false);
-
-  const profile = user?.varkProfile;
-  const showTest = !profile || retake;
-  const answer = answers[questionIndex];
-
-  function choose(mode: ModeId) {
-    setAnswers((current) => current.map((item, index) => index === questionIndex ? mode : item));
-  }
-
-  async function finishTest() {
-    const scores: Record<ModeId, number> = { watch: 0, listen: 0, read: 0, do: 0 };
-    answers.forEach((mode) => { if (mode) scores[mode] += 1; });
-    const total = answers.filter(Boolean).length || 1;
-    const mix = {
-      watch: Math.round((scores.watch / total) * 100),
-      listen: Math.round((scores.listen / total) * 100),
-      read: Math.round((scores.read / total) * 100),
-      do: Math.round((scores.do / total) * 100),
-    };
-    await saveVarkProfile({ scores, mix, completedAt: Date.now() });
-    setRetake(false);
-  }
-
-  if (showTest) {
-    const question = QUESTIONS[questionIndex];
-    return (
-      <section className="mx-auto max-w-3xl">
-        <div className="mb-8">
-          <p className="text-sm font-semibold text-lab-blue">YOUR VARK LEARNING MIX</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-tight md:text-4xl">Find how you learn best</h1>
-          <p className="mt-2 max-w-2xl text-lab-muted">
-            There is no best format by itself. Choose the answers that feel natural; your mix can include several methods.
-          </p>
-        </div>
-        <div className="rounded-2xl border border-lab-tint bg-white p-5 md:p-7">
-          <div className="mb-6 flex items-center justify-between gap-4">
-            <p className="text-sm font-medium text-lab-muted">Question {questionIndex + 1} of {QUESTIONS.length}</p>
-            <p className="text-sm tabular-nums text-lab-muted">{Math.round(((questionIndex + 1) / QUESTIONS.length) * 100)}%</p>
-          </div>
-          <div className="h-2 overflow-hidden rounded-full bg-lab-tint">
-            <div className="h-full rounded-full bg-lab-blue transition-all" style={{ width: `${((questionIndex + 1) / QUESTIONS.length) * 100}%` }} />
-          </div>
-          <h2 className="mt-7 text-xl font-semibold md:text-2xl">{question.prompt}</h2>
-          <div className="mt-5 grid gap-3">
-            {question.options.map((option) => (
-              <button key={option.label} type="button" aria-pressed={answer === option.mode}
-                onClick={() => choose(option.mode)}
-                className={`rounded-xl border-2 p-4 text-left transition-colors ${answer === option.mode ? "border-lab-blue bg-lab-sky" : "border-lab-tint bg-white hover:border-lab-mid"}`}>
-                <span className="block font-semibold">{option.label}</span>
-                <span className="mt-1 block text-sm text-lab-muted">{option.detail}</span>
-              </button>
-            ))}
-          </div>
-          <div className="mt-6 flex items-center justify-between">
-            <button type="button" disabled={questionIndex === 0} onClick={() => setQuestionIndex((index) => index - 1)}
-              className="text-sm font-medium text-lab-muted underline underline-offset-4 disabled:opacity-40">Previous</button>
-            {questionIndex < QUESTIONS.length - 1 ? (
-              <button type="button" disabled={!answer} onClick={() => setQuestionIndex((index) => index + 1)}
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-lab-sun px-5 text-sm font-semibold text-lab-deep disabled:opacity-50">
-                Next <ArrowRight className="size-4" aria-hidden />
-              </button>
-            ) : (
-              <button type="button" disabled={!answer} onClick={finishTest}
-                className="inline-flex h-11 items-center gap-2 rounded-full bg-lab-sun px-5 text-sm font-semibold text-lab-deep disabled:opacity-50">
-                Build my mix <Sparkles className="size-4" aria-hidden />
-              </button>
-            )}
-          </div>
-        </div>
-      </section>
-    );
-  }
-
-  const strongest = [...MODES].sort((a, b) => profile.mix[b.id] - profile.mix[a.id])[0];
+  const visual = user?.vark?.visual;
 
   return (
     <div className="space-y-10">
@@ -160,6 +31,19 @@ export default function Dashboard() {
           <span className="size-2.5 rounded-full bg-do" aria-hidden /><span className="text-sm font-medium">Learning streak: 4 days</span>
         </div>
       </header>
+
+      {!visual && (
+        <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-lab-sun bg-white p-5">
+          <div className="flex items-start gap-3">
+            <Brain className="mt-0.5 size-6 shrink-0 text-lab-blue" aria-hidden />
+            <div>
+              <p className="font-semibold">Take the 5-minute visual memory test</p>
+              <p className="text-sm text-lab-muted">See how well picture sequences stick for you. It shapes how lessons are paced.</p>
+            </div>
+          </div>
+          <Link to="/test/visual" className="inline-flex h-11 items-center rounded-full bg-lab-sun px-5 text-sm font-semibold text-lab-deep hover:brightness-95">Start the test</Link>
+        </section>
+      )}
 
       <section className="grid gap-5 lg:grid-cols-[1fr_22rem]">
         <div className="overflow-hidden rounded-2xl bg-lab-blue text-white">
@@ -184,23 +68,30 @@ export default function Dashboard() {
 
         <aside className="rounded-2xl border border-lab-tint bg-white p-5">
           <div className="flex items-start justify-between gap-4">
-            <div><p className="text-sm font-semibold text-lab-muted">YOUR LEARNING MIX</p><p className="mt-1 text-lg font-semibold">{strongest.label}-led</p></div>
-            <button type="button" onClick={() => { setAnswers(Array(QUESTIONS.length).fill(null)); setQuestionIndex(0); setRetake(true); }}
-              className="inline-flex size-9 items-center justify-center rounded-full border border-lab-tint text-lab-muted hover:text-lab-deep" aria-label="Retake VARK test">
+            <div>
+              <p className="text-sm font-semibold text-lab-muted">YOUR LEARNING PROFILE</p>
+              <p className="mt-1 text-lg font-semibold">{visual ? `Visual memory ${visual.score}%` : "Not tested yet"}</p>
+            </div>
+            <Link to="/test/visual" aria-label={visual ? "Retake the visual test" : "Take the visual test"}
+              className="inline-flex size-9 items-center justify-center rounded-full border border-lab-tint text-lab-muted hover:text-lab-deep">
               <RotateCcw className="size-4" aria-hidden />
-            </button>
+            </Link>
           </div>
           <div className="mt-5 space-y-4">
-            {MODES.map(({ id, label, icon: Icon }) => (
-              <div key={id}>
-                <div className="mb-1.5 flex items-center justify-between text-sm">
-                  <span className="flex items-center gap-2 font-medium"><Icon className={`size-4 ${STYLE[id].ink}`} aria-hidden /> {label}</span>
-                  <span className="tabular-nums text-lab-muted">{profile.mix[id]}%</span>
+            {MODES.map(({ id, label, icon: Icon }) => {
+              const value = id === "watch" ? visual?.score : undefined;
+              return (
+                <div key={id}>
+                  <div className="mb-1.5 flex items-center justify-between text-sm">
+                    <span className="flex items-center gap-2 font-medium"><Icon className={`size-4 ${STYLE[id].ink}`} aria-hidden /> {label}</span>
+                    <span className="tabular-nums text-lab-muted">{id !== "watch" ? "Test coming soon" : value === undefined ? "Not taken" : `${value}%`}</span>
+                  </div>
+                  <div className="h-2 overflow-hidden rounded-full bg-lab-tint"><div className={`h-full rounded-full ${STYLE[id].fill}`} style={{ width: `${value ?? 0}%` }} /></div>
                 </div>
-                <div className="h-2 overflow-hidden rounded-full bg-lab-tint"><div className={`h-full rounded-full ${STYLE[id].fill}`} style={{ width: `${profile.mix[id]}%` }} /></div>
-              </div>
-            ))}
+              );
+            })}
           </div>
+          <p className="mt-5 text-xs leading-relaxed text-lab-muted">A snapshot of how well you recalled picture sequences today. It is not a fixed learning style.</p>
         </aside>
       </section>
 
