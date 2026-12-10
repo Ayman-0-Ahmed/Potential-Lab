@@ -6,6 +6,7 @@ import LoginPage from "@/pages/LoginPage";
 import SignupPage from "@/pages/SignupPage";
 import AdminPage from "@/pages/AdminPage";
 import Dashboard from "@/pages/Dashboard";
+import Onboarding from "@/pages/Onboarding";
 import VisualTest from "@/pages/VisualTest";
 import ModulePage from "@/pages/ModulePage";
 import SpeechPage from "@/pages/SpeechPage";
