@@ -108,7 +108,7 @@ function StudyRound({ round, sequence, onDone }: { round: number; sequence: stri
                  style={{ transform: `translate(${(s % 4) * 100}%, ${Math.floor(s / 4) * 100}%)` }}>
               <div className="relative flex size-full items-center justify-center rounded-2xl border-2 border-lab-tint bg-white shadow-sm">
                 <span className="absolute left-2 top-1 text-xs font-semibold tabular-nums text-lab-muted">{s + 1}</span>
-                <TestIconArt id={id} className="size-4/5" />
+                <TestIconArt id={id} className="size-4/5" animated />
               </div>
             </div>
           );
@@ -323,6 +323,14 @@ export default function VisualTest() {
             <li>The pictures in each sequence are chosen at random, so they can repeat between sequences.</li>
             <li>Nothing is graded against anyone else. It tells you how pictures work for you today.</li>
           </ul>
+          <p className="mb-2 mt-8 text-sm font-medium text-lab-muted">Every sequence is drawn from these {ICON_IDS.length} pictures</p>
+          <div className="grid max-w-sm grid-cols-5 gap-2">
+            {ICON_IDS.map((id) => (
+              <span key={id} className="aspect-square rounded-xl border border-lab-tint bg-white p-1.5 shadow-sm">
+                <TestIconArt id={id} className="size-full" animated />
+              </span>
+            ))}
+          </div>
           <div className="mt-8 flex flex-wrap items-center gap-5">
             <button type="button" className={CTA} onClick={start}>Begin</button>
             <Link to="/dashboard" className="text-sm font-medium text-lab-muted underline underline-offset-4 hover:text-lab-deep">Skip for now</Link>

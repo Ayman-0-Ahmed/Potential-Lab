@@ -1,0 +1,93 @@
+/* Looping animations for the visual-test icons. Only active under .ti-animate, so the recall tray
+   and results stay still. Origins are in the icons' 96x96 viewBox units. */
+.ti-animate .ti-twinkle { transform-box: fill-box; transform-origin: 50% 50%; animation: ti-twinkle 1.9s ease-in-out infinite; }
+@keyframes ti-twinkle { 0%, 100% { transform: scale(.55); opacity: .5; } 50% { transform: scale(1.15); opacity: 1; } }
+
+.ti-animate .ti-bob { animation: ti-bob 2.4s ease-in-out infinite; }
+@keyframes ti-bob { 50% { transform: translateY(-3px); } }
+.ti-animate .ti-flame { transform-origin: 48px 68px; animation: ti-flame .32s ease-in-out infinite alternate; }
+@keyframes ti-flame { from { transform: scale(.92, .78); } to { transform: scale(1.06, 1.2); } }
+
+.ti-animate .ti-swing { transform-origin: 48px 13px; animation: ti-swing 3.2s ease-in-out infinite; }
+@keyframes ti-swing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.ti-animate .ti-rise { animation: ti-rise 2.6s ease-in infinite; }
+@keyframes ti-rise { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: .9; } 100% { transform: translateY(-16px); opacity: 0; } }
+
+.ti-animate .ti-tilt { transform-origin: 48px 48px; animation: ti-tilt 3.4s ease-in-out infinite; }
+@keyframes ti-tilt { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+
+.ti-animate .ti-rain { animation: ti-rain 1.3s linear infinite; }
+@keyframes ti-rain { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
+.ti-animate .ti-pop { transform-origin: 48px 50px; animation: ti-pop 2.2s ease-in-out infinite; }
+@keyframes ti-pop { 50% { transform: scale(1.025, .96); } }
+
+.ti-animate .ti-glow { transform-origin: 48px 38px; animation: ti-glow 1.9s ease-in-out infinite; }
+@keyframes ti-glow { 0%, 100% { opacity: .12; transform: scale(.92); } 50% { opacity: .38; transform: scale(1.1); } }
+.ti-animate .ti-rays { transform-origin: 48px 38px; animation: ti-rays 1.9s ease-in-out infinite; }
+@keyframes ti-rays { 0%, 100% { transform: scale(.94); opacity: .75; } 50% { transform: scale(1.08); opacity: 1; } }
+.ti-animate .ti-flick { animation: ti-flick 2.3s steps(1) infinite; }
+@keyframes ti-flick { 0%, 100% { opacity: 1; } 20% { opacity: .5; } 26% { opacity: 1; } 62% { opacity: .6; } 68% { opacity: 1; } }
+
+.ti-animate .ti-sway { transform-origin: 48px 66px; animation: ti-sway 3.4s ease-in-out infinite; }
+@keyframes ti-sway { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+.ti-animate .ti-bloom { transform-origin: 48px 15px; animation: ti-bloom 2.2s ease-in-out infinite; }
+@keyframes ti-bloom { 50% { transform: scale(1.28) rotate(18deg); } }
+
+.ti-animate .ti-kite { transform-origin: 48px 40px; animation: ti-kite 3.2s ease-in-out infinite; }
+@keyframes ti-kite { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+.ti-animate .ti-tailwave { transform-origin: 48px 70px; animation: ti-tailwave 1.5s ease-in-out infinite alternate; }
+@keyframes ti-tailwave { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+
+.ti-animate .ti-steam { opacity: 0; animation: ti-steam 2.8s ease-out infinite; }
+@keyframes ti-steam { 0% { transform: translateY(6px); opacity: 0; } 25% { opacity: .9; } 100% { transform: translateY(-8px); opacity: 0; } }
+.ti-animate .ti-rattle { transform-origin: 48px 32px; animation: ti-rattle 3s ease-in-out infinite; }
+@keyframes ti-rattle { 0%, 60%, 100% { transform: rotate(0); } 66% { transform: rotate(-4deg); } 72% { transform: rotate(4deg); } 78% { transform: rotate(-3deg); } 84% { transform: rotate(2deg); } }
+
+.ti-animate .ti-sunspin { transform-origin: 74px 22px; animation: ti-spin 22s linear infinite; }
+@keyframes ti-spin { to { transform: rotate(360deg); } }
+.ti-animate .ti-drift { animation: ti-drift 7s ease-in-out infinite alternate; }
+@keyframes ti-drift { from { transform: translateX(-4px); } to { transform: translateX(8px); } }
+
+.ti-animate .ti-boat { transform-origin: 48px 74px; animation: ti-boat 3.4s ease-in-out infinite; }
+@keyframes ti-boat { 0%, 100% { transform: rotate(-3deg) translateY(1px); } 50% { transform: rotate(3deg) translateY(-2px); } }
+.ti-animate .ti-flag { transform-origin: 50px 14px; animation: ti-flag .7s ease-in-out infinite alternate; }
+@keyframes ti-flag { from { transform: scaleX(.7); } to { transform: scaleX(1.05); } }
+.ti-animate .ti-wave { animation: ti-wave 2.2s linear infinite; }
+.ti-animate .ti-wave2 { animation: ti-wave 3s linear infinite reverse; }
+@keyframes ti-wave { from { transform: translateX(0); } to { transform: translateX(24px); } }
+
+.ti-animate .ti-swim { animation: ti-swim 2.6s ease-in-out infinite; }
+@keyframes ti-swim { 0%, 100% { transform: translate(-2px, 1px); } 50% { transform: translate(2px, -2px); } }
+.ti-animate .ti-fishtail { transform-origin: 64px 48px; animation: ti-fishtail .9s ease-in-out infinite alternate; }
+@keyframes ti-fishtail { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
+.ti-animate .ti-fin { transform-origin: 46px 30px; animation: ti-fin 1.1s ease-in-out infinite alternate; }
+@keyframes ti-fin { from { transform: rotate(-6deg); } to { transform: rotate(8deg); } }
+.ti-animate .ti-fin2 { transform-origin: 44px 56px; animation: ti-fin2 .8s ease-in-out infinite alternate; }
+@keyframes ti-fin2 { from { transform: rotate(-10deg); } to { transform: rotate(12deg); } }
+
+.ti-animate .ti-pulse { opacity: 0; animation: ti-pulse 1.6s ease-out infinite; }
+@keyframes ti-pulse { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+.ti-animate .ti-ring { transform-origin: 48px 10px; animation: ti-ring 1.5s ease-in-out infinite alternate; }
+@keyframes ti-ring { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+.ti-animate .ti-clap { transform-origin: 48px 71px; animation: ti-clap 1.5s ease-in-out infinite alternate-reverse; }
+@keyframes ti-clap { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+
+.ti-animate .ti-dash { animation: ti-dash 1s linear infinite; }
+@keyframes ti-dash { to { stroke-dashoffset: -18; } }
+.ti-animate .ti-glide { animation: ti-glide 2.8s ease-in-out infinite alternate; }
+@keyframes ti-glide { from { transform: translate(-3px, 3px) rotate(-2deg); } to { transform: translate(3px, -3px) rotate(2deg); } }
+
+.ti-animate .ti-rock { transform-origin: 46px 48px; animation: ti-rock 3.6s ease-in-out infinite; }
+@keyframes ti-rock { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+
+.ti-animate .ti-sandtop { transform-origin: 48px 42px; animation: ti-sandtop 4s ease-in-out infinite alternate; }
+@keyframes ti-sandtop { from { transform: scaleY(1); } to { transform: scaleY(.22); } }
+.ti-animate .ti-sandbot { transform-origin: 48px 77px; animation: ti-sandbot 4s ease-in-out infinite alternate; }
+@keyframes ti-sandbot { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+.ti-animate .ti-stream { animation: ti-stream .5s linear infinite; }
+@keyframes ti-stream { to { stroke-dashoffset: -6; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ti-animate * { animation: none !important; }
+  .ti-animate .ti-steam, .ti-animate .ti-pulse { opacity: .6; }
+}
