@@ -1,6 +1,11 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpen, Brain, Clock3, Play, RotateCcw } from "lucide-react";
+import { ArrowRight, BookOpen, Brain, Clock3, Headphones, Play, RotateCcw } from "lucide-react";
+import { useMemo } from "react";
 import { useAuth } from "@/store/auth";
+import { useLessonProgress } from "@/store/lessons";
+import { CHAPTERS, LESSON } from "@/data/logicLesson";
+import { computeVarkIndex } from "@/lib/vark";
+import VarkBar from "@/components/VarkBar";
 import { MODES, STYLE } from "@/lib/modes";
 import { SKILLS } from "@/data/sample";
 
@@ -10,6 +15,7 @@ function greeting() {
 }
 
 const LESSONS = [
+  { title: "Logic gates", subtitle: "Digital electronics", type: "ALL FOUR FORMATS", progress: 0, href: "/lesson/logic-gates", accent: "bg-lab-blue", minutes: "35 min", real: true },
   { title: "Voltage, resistance and current", subtitle: "Electronics basics", type: "VIDEO + INTERACTIVE", progress: 68, href: "/chat?skill=Electronics", accent: "bg-watch" },
   { title: "Ordering at a cafe", subtitle: "Spanish for travel", type: "AUDIO + NOTES", progress: 42, href: "/chat?skill=Spanish", accent: "bg-listen" },
   { title: "Your first chord change", subtitle: "Guitar chords", type: "READ + PRACTICE", progress: 24, href: "/chat?skill=Guitar", accent: "bg-read" },
@@ -18,6 +24,12 @@ const LESSONS = [
 export default function Dashboard() {
   const user = useAuth((state) => state.user);
   const visual = user?.vark?.visual;
+  const aural = user?.vark?.aural;
+  const info = useMemo(() => computeVarkIndex(user?.vark), [user?.vark]);
+  const logic = useLessonProgress(user?.id, LESSON.id);
+  const steps = CHAPTERS.length + 1; // chapters + mastery check
+  const logicPct = Math.round((logic.done.length / steps) * 100);
+  const scores = { watch: visual?.score, listen: aural?.score } as Record<string, number | undefined>;
 
   return (
     <div className="space-y-10">
@@ -32,16 +44,32 @@ export default function Dashboard() {
         </div>
       </header>
 
-      {!visual && (
-        <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-lab-sun bg-white p-5">
-          <div className="flex items-start gap-3">
-            <Brain className="mt-0.5 size-6 shrink-0 text-lab-blue" aria-hidden />
-            <div>
-              <p className="font-semibold">Take the 5-minute visual memory test</p>
-              <p className="text-sm text-lab-muted">See how well picture sequences stick for you. It shapes how lessons are paced.</p>
+      {(!visual || !aural) && (
+        <section className="space-y-3">
+          {!visual && (
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-lab-sun bg-white p-5">
+              <div className="flex items-start gap-3">
+                <Brain className="mt-0.5 size-6 shrink-0 text-lab-blue" aria-hidden />
+                <div>
+                  <p className="font-semibold">Take the 5-minute visual memory test</p>
+                  <p className="text-sm text-lab-muted">See how well picture sequences stick for you. It shapes how lessons are paced.</p>
+                </div>
+              </div>
+              <Link to="/test/visual" className="inline-flex h-11 items-center rounded-full bg-lab-sun px-5 text-sm font-semibold text-lab-deep hover:brightness-95">Start the test</Link>
             </div>
-          </div>
-          <Link to="/test/visual" className="inline-flex h-11 items-center rounded-full bg-lab-sun px-5 text-sm font-semibold text-lab-deep hover:brightness-95">Start the test</Link>
+          )}
+          {!aural && (
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-lab-sun bg-white p-5">
+              <div className="flex items-start gap-3">
+                <Headphones className="mt-0.5 size-6 shrink-0 text-listen-ink" aria-hidden />
+                <div>
+                  <p className="font-semibold">Take the 5-minute auditory memory test</p>
+                  <p className="text-sm text-lab-muted">Listen to digit sequences and type them back. Headphones help.</p>
+                </div>
+              </div>
+              <Link to="/test/aural" className="inline-flex h-11 items-center rounded-full bg-lab-sun px-5 text-sm font-semibold text-lab-deep hover:brightness-95">Start the test</Link>
+            </div>
+          )}
         </section>
       )}
 
@@ -50,10 +78,10 @@ export default function Dashboard() {
           <div className="grid items-center md:grid-cols-[1fr_14rem]">
             <div className="p-6 md:p-8">
               <p className="text-sm font-semibold text-lab-sun">CONTINUE LEARNING</p>
-              <h2 className="mt-2 text-2xl font-semibold md:text-3xl">Voltage, resistance and current</h2>
-              <p className="mt-2 max-w-lg text-white/80">Lesson 4 of Electronics basics. Pick up across the format that suits you now.</p>
-              <Link to="/chat?skill=Electronics" className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-lab-sun px-5 text-sm font-semibold text-lab-deep">
-                <Play className="size-4" fill="currentColor" aria-hidden /> Continue lesson
+              <h2 className="mt-2 text-2xl font-semibold md:text-3xl">Logic gates</h2>
+              <p className="mt-2 max-w-lg text-white/80">{logic.done.length ? `${logic.done.length} of ${steps} steps done.` : "Your first lesson."} It reshapes itself around your VARK index.</p>
+              <Link to="/lesson/logic-gates" className="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-lab-sun px-5 text-sm font-semibold text-lab-deep">
+                <Play className="size-4" fill="currentColor" aria-hidden /> {logic.done.length ? "Continue lesson" : "Start lesson"}
               </Link>
             </div>
             <div className="hidden h-full min-h-52 items-end justify-center bg-lab-deep/20 px-6 py-8 md:flex">
@@ -70,28 +98,36 @@ export default function Dashboard() {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-sm font-semibold text-lab-muted">YOUR LEARNING PROFILE</p>
-              <p className="mt-1 text-lg font-semibold">{visual ? `Visual memory ${visual.score}%` : "Not tested yet"}</p>
+              <p className="mt-1 text-lg font-semibold">{visual || aural ? "Your VARK index" : "Not tested yet"}</p>
             </div>
-            <Link to="/test/visual" aria-label={visual ? "Retake the visual test" : "Take the visual test"}
-              className="inline-flex size-9 items-center justify-center rounded-full border border-lab-tint text-lab-muted hover:text-lab-deep">
-              <RotateCcw className="size-4" aria-hidden />
-            </Link>
+            <div className="flex gap-2">
+              <Link to="/test/visual" aria-label={visual ? "Retake the visual test" : "Take the visual test"} title="Visual test"
+                className="inline-flex size-9 items-center justify-center rounded-full border border-lab-tint text-lab-muted hover:text-lab-deep">
+                <RotateCcw className="size-4" aria-hidden />
+              </Link>
+              <Link to="/test/aural" aria-label={aural ? "Retake the auditory test" : "Take the auditory test"} title="Auditory test"
+                className="inline-flex size-9 items-center justify-center rounded-full border border-lab-tint text-lab-muted hover:text-lab-deep">
+                <Headphones className="size-4" aria-hidden />
+              </Link>
+            </div>
           </div>
-          <div className="mt-5 space-y-4">
+          <VarkBar index={info.index} measured={info.measured} className="mt-5" />
+          {!info.personal && <p className="mt-3 text-xs text-lab-muted">Take at least two tests to personalise the index. Until then it is an even 25% each.</p>}
+          <div className="mt-6 space-y-4">
             {MODES.map(({ id, label, icon: Icon }) => {
-              const value = id === "watch" ? visual?.score : undefined;
+              const value = scores[id];
               return (
                 <div key={id}>
                   <div className="mb-1.5 flex items-center justify-between text-sm">
                     <span className="flex items-center gap-2 font-medium"><Icon className={`size-4 ${STYLE[id].ink}`} aria-hidden /> {label}</span>
-                    <span className="tabular-nums text-lab-muted">{id !== "watch" ? "Test coming soon" : value === undefined ? "Not taken" : `${value}%`}</span>
+                    <span className="tabular-nums text-lab-muted">{id === "read" || id === "do" ? "Test coming soon" : value === undefined ? "Not taken" : `${value}%`}</span>
                   </div>
                   <div className="h-2 overflow-hidden rounded-full bg-lab-tint"><div className={`h-full rounded-full ${STYLE[id].fill}`} style={{ width: `${value ?? 0}%` }} /></div>
                 </div>
               );
             })}
           </div>
-          <p className="mt-5 text-xs leading-relaxed text-lab-muted">A snapshot of how well you recalled picture sequences today. It is not a fixed learning style.</p>
+          <p className="mt-5 text-xs leading-relaxed text-lab-muted">Bars show how well you recalled pictures and spoken digits today. They are snapshots, not a fixed learning style.</p>
         </aside>
       </section>
 
@@ -107,7 +143,7 @@ export default function Dashboard() {
               <div className="p-5">
                 <h3 className="font-semibold">{lesson.title}</h3><p className="mt-1 text-sm text-lab-muted">{lesson.subtitle}</p>
                 <div className="mt-4 flex items-center justify-between text-xs text-lab-muted">
-                  <span className="flex items-center gap-1.5"><Clock3 className="size-3.5" aria-hidden /> 12 min</span><span>{lesson.progress}% complete</span>
+                  <span className="flex items-center gap-1.5"><Clock3 className="size-3.5" aria-hidden /> {"minutes" in lesson ? lesson.minutes : "12 min"}</span><span>{"real" in lesson ? logicPct : lesson.progress}% complete</span>
                 </div>
               </div>
             </Link>

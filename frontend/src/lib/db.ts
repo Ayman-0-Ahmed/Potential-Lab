@@ -9,8 +9,17 @@ export type VisualRound = {
 
 export type VisualResult = { rounds: VisualRound[]; score: number; completedAt: number };
 
-/** One entry per VARK test. Only the visual test exists so far. */
-export type VarkResults = { visual?: VisualResult };
+export type AuralRound = {
+  shown: number[];            // digits that were spoken, in order
+  answer: (number | null)[];  // digits the user typed back (null = left blank)
+  positionsCorrect: number;   // digits in exactly the right slot
+  itemsRecalled: number;      // digits remembered at all, in any slot
+};
+
+export type AuralResult = { rounds: AuralRound[]; score: number; completedAt: number };
+
+/** One entry per VARK test. Read/write and kinesthetic tests will be added later. */
+export type VarkResults = { visual?: VisualResult; aural?: AuralResult };
 
 export interface LocalUser {
   id: string;

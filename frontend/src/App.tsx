@@ -10,6 +10,8 @@ import Onboarding from "@/pages/Onboarding";
 import VisualTest from "@/pages/VisualTest";
 import ModulePage from "@/pages/ModulePage";
 import SpeechPage from "@/pages/SpeechPage";
+import AuralTest from "@/pages/AuralTest";
+import LogicLesson from "@/pages/LogicLesson";
 
 const queryClient = new QueryClient();
 
@@ -27,10 +29,12 @@ const router = createBrowserRouter([
     element: <RequireAuth />,
     children: [
       { path: "test/visual", element: <VisualTest /> },
+      { path: "test/aural", element: <AuralTest /> },
       {
         element: <AppLayout />,
         children: [
           { path: "dashboard", element: <Dashboard /> },
+          { path: "lesson/logic-gates", element: <LogicLesson /> },
           { path: "chat", element: <ModulePage title="Conversation" /> },
           { path: "vision", element: <ModulePage title="Vision" /> },
           { path: "ocr", element: <ModulePage title="OCR" /> },
