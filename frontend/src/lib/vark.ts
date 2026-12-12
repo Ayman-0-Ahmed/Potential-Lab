@@ -49,7 +49,7 @@ export type IndexInfo = { index: VarkIndex; measured: Record<FormatId, boolean>;
  */
 export function computeVarkIndex(vark: VarkResults | undefined): IndexInfo {
   const scores: Record<FormatId, number | undefined> = {
-    visual: vark?.visual?.score, aural: vark?.aural?.score, read: undefined, kinesthetic: undefined,
+    visual: vark?.visual?.score, aural: vark?.aural?.score, read: vark?.read?.score, kinesthetic: undefined,
   };
   const measured = Object.fromEntries(FORMAT_IDS.map((f) => [f, scores[f] !== undefined])) as Record<FormatId, boolean>;
   const known = FORMAT_IDS.map((f) => scores[f]).filter((s): s is number => s !== undefined);

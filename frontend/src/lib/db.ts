@@ -18,8 +18,20 @@ export type AuralRound = {
 
 export type AuralResult = { rounds: AuralRound[]; score: number; completedAt: number };
 
-/** One entry per VARK test. Read/write and kinesthetic tests will be added later. */
-export type VarkResults = { visual?: VisualResult; aural?: AuralResult };
+export type ReadRound = {
+  passageId: string;
+  text: string;            // the passage that was shown
+  keywords: string[];      // the details that count (names, numbers, colours, places)
+  recalled: boolean[];     // per keyword: did the written answer contain it?
+  written: string;         // what the user wrote
+  wordsKept: number;       // % of the passage's words that reappear in the same order (secondary measure)
+  readMs: number;          // time spent reading before the passage hid
+};
+
+export type ReadResult = { rounds: ReadRound[]; score: number; completedAt: number };
+
+/** One entry per VARK test. The kinesthetic test will be added later. */
+export type VarkResults = { visual?: VisualResult; aural?: AuralResult; read?: ReadResult };
 
 export interface LocalUser {
   id: string;

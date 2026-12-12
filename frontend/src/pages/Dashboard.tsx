@@ -25,11 +25,12 @@ export default function Dashboard() {
   const user = useAuth((state) => state.user);
   const visual = user?.vark?.visual;
   const aural = user?.vark?.aural;
+  const read = user?.vark?.read;
   const info = useMemo(() => computeVarkIndex(user?.vark), [user?.vark]);
   const logic = useLessonProgress(user?.id, LESSON.id);
   const steps = CHAPTERS.length + 1; // chapters + mastery check
   const logicPct = Math.round((logic.done.length / steps) * 100);
-  const scores = { watch: visual?.score, listen: aural?.score } as Record<string, number | undefined>;
+  const scores = { watch: visual?.score, listen: aural?.score, read: read?.score } as Record<string, number | undefined>;
 
   return (
     <div className="space-y-10">
@@ -44,7 +45,7 @@ export default function Dashboard() {
         </div>
       </header>
 
-      {(!visual || !aural) && (
+      {(!visual || !aural || !read) && (
         <section className="space-y-3">
           {!visual && (
             <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-lab-sun bg-white p-5">
@@ -68,6 +69,18 @@ export default function Dashboard() {
                 </div>
               </div>
               <Link to="/test/aural" className="inline-flex h-11 items-center rounded-full bg-lab-sun px-5 text-sm font-semibold text-lab-deep hover:brightness-95">Start the test</Link>
+            </div>
+          )}
+          {!read && (
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border-2 border-lab-sun bg-white p-5">
+              <div className="flex items-start gap-3">
+                <BookOpen className="mt-0.5 size-6 shrink-0 text-read-ink" aria-hidden />
+                <div>
+                  <p className="font-semibold">Take the 5-minute reading and writing test</p>
+                  <p className="text-sm text-lab-muted">Read three short passages and write down what you remember.</p>
+                </div>
+              </div>
+              <Link to="/test/read" className="inline-flex h-11 items-center rounded-full bg-lab-sun px-5 text-sm font-semibold text-lab-deep hover:brightness-95">Start the test</Link>
             </div>
           )}
         </section>
@@ -98,7 +111,7 @@ export default function Dashboard() {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-sm font-semibold text-lab-muted">YOUR LEARNING PROFILE</p>
-              <p className="mt-1 text-lg font-semibold">{visual || aural ? "Your VARK index" : "Not tested yet"}</p>
+              <p className="mt-1 text-lg font-semibold">{visual || aural || read ? "Your VARK index" : "Not tested yet"}</p>
             </div>
             <div className="flex gap-2">
               <Link to="/test/visual" aria-label={visual ? "Retake the visual test" : "Take the visual test"} title="Visual test"
@@ -108,6 +121,10 @@ export default function Dashboard() {
               <Link to="/test/aural" aria-label={aural ? "Retake the auditory test" : "Take the auditory test"} title="Auditory test"
                 className="inline-flex size-9 items-center justify-center rounded-full border border-lab-tint text-lab-muted hover:text-lab-deep">
                 <Headphones className="size-4" aria-hidden />
+              </Link>
+              <Link to="/test/read" aria-label={read ? "Retake the reading and writing test" : "Take the reading and writing test"} title="Reading and writing test"
+                className="inline-flex size-9 items-center justify-center rounded-full border border-lab-tint text-lab-muted hover:text-lab-deep">
+                <BookOpen className="size-4" aria-hidden />
               </Link>
             </div>
           </div>
@@ -120,14 +137,14 @@ export default function Dashboard() {
                 <div key={id}>
                   <div className="mb-1.5 flex items-center justify-between text-sm">
                     <span className="flex items-center gap-2 font-medium"><Icon className={`size-4 ${STYLE[id].ink}`} aria-hidden /> {label}</span>
-                    <span className="tabular-nums text-lab-muted">{id === "read" || id === "do" ? "Test coming soon" : value === undefined ? "Not taken" : `${value}%`}</span>
+                    <span className="tabular-nums text-lab-muted">{id === "do" ? "Test coming soon" : value === undefined ? "Not taken" : `${value}%`}</span>
                   </div>
                   <div className="h-2 overflow-hidden rounded-full bg-lab-tint"><div className={`h-full rounded-full ${STYLE[id].fill}`} style={{ width: `${value ?? 0}%` }} /></div>
                 </div>
               );
             })}
           </div>
-          <p className="mt-5 text-xs leading-relaxed text-lab-muted">Bars show how well you recalled pictures and spoken digits today. They are snapshots, not a fixed learning style.</p>
+          <p className="mt-5 text-xs leading-relaxed text-lab-muted">Bars show how well you recalled pictures, spoken digits and written passages today. They are snapshots, not a fixed learning style.</p>
         </aside>
       </section>
 

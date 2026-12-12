@@ -97,7 +97,7 @@ export default function LogicLesson() {
 
   const doneCount = progress.done.length;
   const uid = user?.id ?? "";
-  const missing = !info.measured.visual || !info.measured.aural;
+  const missing = !info.measured.visual || !info.measured.aural || !info.measured.read;
 
   return (
     <div className="space-y-8">
@@ -131,15 +131,16 @@ export default function LogicLesson() {
         {!preset && !info.personal && (
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-lab-sun bg-lab-sky/60 p-4">
             <p className="flex max-w-xl items-start gap-2 text-sm"><Info className="mt-0.5 size-4 shrink-0 text-lab-blue" aria-hidden />
-              {info.testsTaken === 0 ? "You have not taken a test yet, so every format gets an equal share." : "One test is not enough to compare formats yet, so every format still gets an equal share."} Take both tests to personalise this lesson.</p>
+              {info.testsTaken === 0 ? "You have not taken a test yet, so every format gets an equal share." : "One test is not enough to compare formats yet, so every format still gets an equal share."} Take the tests to personalise this lesson.</p>
             <div className="flex flex-wrap gap-2">
               {!info.measured.visual && <Link to="/test/visual" className={BTN_SUN}><Brain className="size-4" aria-hidden /> Visual test</Link>}
               {!info.measured.aural && <Link to="/test/aural" className={BTN_SUN}><Brain className="size-4" aria-hidden /> Auditory test</Link>}
+              {!info.measured.read && <Link to="/test/read" className={BTN_SUN}><Brain className="size-4" aria-hidden /> Reading test</Link>}
             </div>
           </div>
         )}
         {!preset && info.personal && (
-          <p className="mt-4 max-w-prose text-xs text-lab-muted">Based on your {info.testsTaken} tests. Read/write and kinesthetic tests are not built yet, so those two are set to your average until they are.{missing ? " Take the remaining test to sharpen this." : ""}</p>
+          <p className="mt-4 max-w-prose text-xs text-lab-muted">Based on your {info.testsTaken} tests. {info.measured.read && info.measured.aural && info.measured.visual ? "The kinesthetic test is not built yet, so kinesthetic is set to your average until it is." : "Formats you have not tested are set to your average."}{missing ? " Take the remaining tests to sharpen this." : ""}</p>
         )}
 
         {DEBUG && (

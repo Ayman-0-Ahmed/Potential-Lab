@@ -11,6 +11,7 @@ import VisualTest from "@/pages/VisualTest";
 import ModulePage from "@/pages/ModulePage";
 import SpeechPage from "@/pages/SpeechPage";
 import AuralTest from "@/pages/AuralTest";
+import ReadTest from "@/pages/ReadTest";
 import LogicLesson from "@/pages/LogicLesson";
 
 const queryClient = new QueryClient();
@@ -30,6 +31,7 @@ const router = createBrowserRouter([
     children: [
       { path: "test/visual", element: <VisualTest /> },
       { path: "test/aural", element: <AuralTest /> },
+      { path: "test/read", element: <ReadTest /> },
       {
         element: <AppLayout />,
         children: [

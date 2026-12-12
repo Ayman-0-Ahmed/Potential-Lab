@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { db, type AuralResult, type LocalUser, type VisualResult } from "@/lib/db";
+import { db, type AuralResult, type LocalUser, type ReadResult, type VisualResult } from "@/lib/db";
 import { hashPassword, newSalt } from "@/lib/crypto";
 
 export type SessionUser = Pick<LocalUser, "id" | "email" | "name" | "provider" | "vark">;
@@ -29,6 +29,7 @@ type AuthState = {
   socialSignIn: (provider: Social) => Promise<void>;
   saveVisualResult: (result: VisualResult) => Promise<void>;
   saveAuralResult: (result: AuralResult) => Promise<void>;
+  saveReadResult: (result: ReadResult) => Promise<void>;
   signOut: () => void;
 };
 
@@ -67,6 +68,13 @@ export const useAuth = create<AuthState>()(
         const current = get().user;
         if (!current) return;
         const vark = { ...current.vark, aural };
+        await db.users.update(current.id, { vark });
+        set({ user: { ...current, vark } });
+      },
+      saveReadResult: async (read) => {
+        const current = get().user;
+        if (!current) return;
+        const vark = { ...current.vark, read };
         await db.users.update(current.id, { vark });
         set({ user: { ...current, vark } });
       },
